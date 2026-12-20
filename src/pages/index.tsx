@@ -173,8 +173,8 @@ export default function Home() {
             <em>Vicente Matus</em>
           </h1>
           <p>
-            I’m a founding engineer at <CompanyLink name="Puente OS" />, backed
-            by <CompanyLink name="Platanus" />.
+            I’m a founding engineer at <CompanyLink name="Puente OS" /> (backed
+            by <CompanyLink name="Platanus" />).
           </p>
           <p>
             Previously, I built <CompanyLink name="Skip" /> from zero to one and
