@@ -11,6 +11,14 @@
     {
       "source": "/chile-hackathon",
       "destination": "https://www.lun.com/Pages/NewsDetail.aspx?dt=2026-12-07&NewsID=570454&BodyID=0&PaginaId=14"
+    },
+    {
+      "source": "/2026-won-hackathon",
+      "destination": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7533154923245441025/"
+    },
+    {
+      "source": "/2026-fireside",
+      "destination": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7416902475401641984/"
     }
   ]
 }
