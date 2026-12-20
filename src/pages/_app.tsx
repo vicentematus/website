@@ -3,8 +3,6 @@ import type { AppType } from "next/dist/shared/lib/utils";
 import type { ReactElement } from "react";
 import Menu from "src/components/menu";
 import Footer from "src/components/footer";
-import { appWithTranslation } from "next-i18next";
-import i18config from "next-i18next.config.mjs";
 import { Analytics } from "@vercel/analytics/react";
 
 function Layout({ children }: { children: ReactElement }) {
@@ -13,7 +11,7 @@ function Layout({ children }: { children: ReactElement }) {
       {/*   HAy problemas ya que estoy causa overflow*/}
       {/* <Menu /> */}
       <div className="bg-gray-900 text-white">{children}</div>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }
@@ -28,4 +26,4 @@ const MyApp: AppType = ({ Component, pageProps }) => {
   );
 };
 
-export default appWithTranslation(MyApp, i18config);
+export default MyApp;
