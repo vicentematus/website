@@ -147,10 +147,10 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Vicente Matus</title>
+        <title>Vicente Matus - Founding Engineer</title>
         <meta
           name="description"
-          content="Vicente Matus, founding engineer at Puente OS. Previously at Skip, MACH, and Platanus."
+          content="Vicente Matus is a founding engineer that loves analog photography and hip hop music."
         />
         <link rel="icon" href="/img/favicon.ico" />
       </Head>
