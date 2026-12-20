@@ -1,6 +1,12 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
-import { useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 const flickr = "https://www.flickr.com/photos/vicentematus";
 const photos = [
@@ -42,40 +48,85 @@ const photos = [
   },
 ];
 
+function snapPositions(row: HTMLDivElement) {
+  const end = row.scrollWidth - row.clientWidth;
+  const positions = Array.from(row.children, (item) =>
+    Math.min(
+      end,
+      item.getBoundingClientRect().left -
+        row.getBoundingClientRect().left +
+        row.scrollLeft
+    )
+  );
+  return Array.from(new Set(positions));
+}
+
 export default function PhotoStrip({
   onFrameChange,
 }: {
-  onFrameChange: (frame: number) => void;
+  onFrameChange: Dispatch<SetStateAction<number>>;
 }) {
   const strip = useRef<HTMLDivElement>(null);
 
-  function snapPositions(row: HTMLDivElement) {
-    const end = row.scrollWidth - row.clientWidth;
-    const positions = Array.from(row.children, (item) =>
-      Math.min(
-        end,
-        item.getBoundingClientRect().left -
-          row.getBoundingClientRect().left +
-          row.scrollLeft
-      )
-    );
-    return Array.from(new Set(positions));
-  }
+  const section = useRef<HTMLElement>(null);
+  const target = useRef<number | null>(null);
+  const current = useRef(0);
 
-  function slide(direction: number) {
-    const row = strip.current;
-    if (!row) return;
-    const positions = snapPositions(row);
-    const end = row.scrollWidth - row.clientWidth;
-    const left =
-      direction > 0
-        ? positions.find((x) => x > row.scrollLeft + 1) ?? 0
-        : positions.reverse().find((x) => x < row.scrollLeft - 1) ?? end;
-    row.scrollTo({ left });
-  }
+  const slide = useCallback(
+    (direction: number) => {
+      const row = strip.current;
+      if (!row) return;
+      const positions = snapPositions(row);
+      if (positions.length < 2) return;
+      const next =
+        (current.current + direction + positions.length) % positions.length;
+      const left = positions[next];
+      if (left === undefined) return;
+      current.current = next;
+      target.current = left;
+      row.scrollTo({ left });
+      onFrameChange((frame) => frame + direction);
+    },
+    [onFrameChange]
+  );
+
+  useEffect(() => {
+    const container = section.current;
+    if (!container) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number;
+
+    function schedule(delay = 15000) {
+      window.clearTimeout(timer);
+      if (document.hidden || reducedMotion.matches) return;
+      timer = window.setTimeout(() => {
+        slide(1);
+        schedule();
+      }, delay);
+    }
+
+    function reset() {
+      target.current = null;
+      schedule();
+    }
+
+    schedule(2500);
+    const events = ["pointerdown", "click", "keydown", "wheel"];
+    events.forEach((event) => container.addEventListener(event, reset, true));
+    reducedMotion.addEventListener("change", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((event) =>
+        container.removeEventListener(event, reset, true)
+      );
+      reducedMotion.removeEventListener("change", reset);
+      document.removeEventListener("visibilitychange", reset);
+    };
+  }, [slide]);
 
   return (
-    <section aria-label="Photography">
+    <section ref={section} aria-label="Photography">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p>
           I also like to{" "}
@@ -118,16 +169,26 @@ export default function PhotoStrip({
       <div
         ref={strip}
         onScroll={({ currentTarget: row }) => {
+          // Ignore intermediate snaps while the controls scroll across the strip.
+          if (target.current !== null) {
+            if (Math.abs(row.scrollLeft - target.current) < 1)
+              target.current = null;
+            return;
+          }
           const positions = snapPositions(row);
           const nearest = positions.reduce(
             (best, x, i) =>
               Math.abs(x - row.scrollLeft) <
-              Math.abs(positions[best] - row.scrollLeft)
+              Math.abs((positions[best] ?? 0) - row.scrollLeft)
                 ? i
                 : best,
             0
           );
-          onFrameChange(nearest);
+          const delta = nearest - current.current;
+          if (delta) {
+            current.current = nearest;
+            onFrameChange((frame) => frame + delta);
+          }
         }}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
       >
