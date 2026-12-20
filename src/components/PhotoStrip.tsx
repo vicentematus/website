@@ -42,12 +42,14 @@ const photos = [
   },
 ];
 
-export default function PhotoStrip() {
+export default function PhotoStrip({
+  onFrameChange,
+}: {
+  onFrameChange: (frame: number) => void;
+}) {
   const strip = useRef<HTMLDivElement>(null);
 
-  function slide(direction: number) {
-    const row = strip.current;
-    if (!row) return;
+  function snapPositions(row: HTMLDivElement) {
     const end = row.scrollWidth - row.clientWidth;
     const positions = Array.from(row.children, (item) =>
       Math.min(
@@ -57,6 +59,14 @@ export default function PhotoStrip() {
           row.scrollLeft
       )
     );
+    return Array.from(new Set(positions));
+  }
+
+  function slide(direction: number) {
+    const row = strip.current;
+    if (!row) return;
+    const positions = snapPositions(row);
+    const end = row.scrollWidth - row.clientWidth;
     const left =
       direction > 0
         ? positions.find((x) => x > row.scrollLeft + 1) ?? 0
@@ -107,6 +117,18 @@ export default function PhotoStrip() {
       </div>
       <div
         ref={strip}
+        onScroll={({ currentTarget: row }) => {
+          const positions = snapPositions(row);
+          const nearest = positions.reduce(
+            (best, x, i) =>
+              Math.abs(x - row.scrollLeft) <
+              Math.abs(positions[best] - row.scrollLeft)
+                ? i
+                : best,
+            0
+          );
+          onFrameChange(nearest);
+        }}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
       >
         {photos.map(({ id, width, height, alt }) => (

@@ -5,6 +5,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
+import FilmEdges from "src/components/FilmEdges";
 import PhotoStrip from "src/components/PhotoStrip";
 import { Lora } from "next/font/google";
 import Image from "next/image";
@@ -144,6 +145,7 @@ function ContactDialog() {
 }
 
 export default function Home() {
+  const [frame, setFrame] = useState(0);
   return (
     <>
       <Head>
@@ -157,10 +159,11 @@ export default function Home() {
 
       <main
         lang="en"
-        className={`${lora.className} flex min-h-screen flex-col justify-center bg-[#151416] px-6 py-16 text-lg leading-relaxed text-[#D9D4D1] antialiased sm:text-[21px] sm:leading-[33px] lg:px-[110px] [&_a:hover]:decoration-2 [&_a]:text-[#FFF8EF] [&_a]:underline [&_a]:decoration-1`}
+        className={`${lora.className} relative flex min-h-screen flex-col justify-center bg-[#151416] px-[max(40px,9vw)] py-16 text-lg leading-relaxed text-[#D9D4D1] antialiased sm:px-16 sm:text-[21px] sm:leading-[33px] lg:px-[110px] [&_a:hover]:decoration-2 [&_a]:text-[#FFF8EF] [&_a]:underline [&_a]:decoration-1`}
       >
+        <FilmEdges frame={frame} />
         <div className="mx-auto flex w-full max-w-[660px] flex-col gap-6">
-          <h1 className="text-[clamp(1.375rem,7.5vw,3rem)] font-bold leading-tight tracking-[-0.04em] text-[#FFF8EF]">
+          <h1 className="text-[clamp(1.25rem,6.9vw,3rem)] font-bold leading-tight tracking-[-0.04em] text-[#FFF8EF]">
             Hi, I’m{" "}
             <Image
               src="/img/me-in-35mm.png"
@@ -174,7 +177,8 @@ export default function Home() {
           </h1>
           <p>
             I’m a founding engineer at <CompanyLink name="Puente OS" /> (backed
-            by <CompanyLink name="Platanus" />).
+            by <CompanyLink name="Platanus" />
+            ).
           </p>
           <p>
             Previously, I built <CompanyLink name="Skip" /> from zero to one,
@@ -211,7 +215,7 @@ export default function Home() {
             </a>
             .
           </p>
-          <PhotoStrip />
+          <PhotoStrip onFrameChange={setFrame} />
           <footer className="mt-2 text-sm min-[360px]:text-base sm:text-lg">
             <ContactDialog />
             <span className="hidden sm:inline"> · </span>
