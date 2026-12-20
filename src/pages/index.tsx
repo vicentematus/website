@@ -177,8 +177,8 @@ export default function Home() {
             by <CompanyLink name="Platanus" />).
           </p>
           <p>
-            Previously, I built <CompanyLink name="Skip" /> from zero to one and
-            worked at <CompanyLink name="MACH" />, Chile’s first neobank. I
+            Previously, I built <CompanyLink name="Skip" /> from scratch,
+            worked at <CompanyLink name="MACH" />, Chile’s first neobank, and
             started my career as a trainee at <CompanyLink name="Platanus" />.
           </p>
           <p>
