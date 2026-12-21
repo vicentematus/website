@@ -1,0 +1,198 @@
+# Run against pnpm start with uv run --with playwright tests/export.py
+from playwright.sync_api import sync_playwright
+import json
+from time import monotonic
+
+base = 'http://127.0.0.1:4178/'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel='chrome')
+    desktop = browser.new_page(viewport={'width':960,'height':640})
+    desktop.goto(base)
+    desktop.wait_for_selector('.open-shelf[data-near=true]', state='attached')
+    assert desktop.locator('.markers').is_hidden()
+    assert desktop.locator('.room-items').is_hidden()
+    assert desktop.locator('.directions img').count() == 4
+    assert 'Press Space to interact with items or dialogue.' in desktop.locator('.instructions').inner_text()
+    assert 'Press Esc to start the introduction.' in desktop.locator('.instructions').inner_text()
+    for first in ['d', 'Space']:
+        if first == 'Space':
+            desktop.keyboard.press(first)
+            desktop.wait_for_selector('.speech .words')
+        started=monotonic()
+        desktop.keyboard.down('d')
+        desktop.wait_for_selector('.open-shelf[data-near=false]',state='attached',timeout=1500)
+        desktop.keyboard.up('d')
+        assert desktop.locator('.speech .words').is_visible()
+        assert desktop.locator('.room-items').is_hidden()
+        desktop.wait_for_selector('.open-shelf',timeout=2000)
+        assert 0.9 <= monotonic()-started < 1.9
+        desktop.reload()
+        desktop.wait_for_selector('.open-shelf[data-near=true]',state='attached')
+    desktop.keyboard.press('Space')
+    desktop.wait_for_function('''() => document.querySelector('.words')?.innerText.includes('Vicente Matus')''')
+    greeting = monotonic()
+    assert desktop.locator('.markers').is_hidden()
+    assert desktop.locator('.room-items').is_hidden()
+    desktop.wait_for_selector('.open-shelf',timeout=4500)
+    assert monotonic()-greeting >= 2.7
+    assert desktop.locator('#item-github').is_visible()
+    github=desktop.locator('#item-github')
+    assert desktop.locator('.room-items[inert], .markers[inert]').count()==2
+    github.click(force=True)
+    assert desktop.locator('.link-prompt, .action-key').count()==0
+    assert desktop.locator('.open-shelf').evaluate("el=>getComputedStyle(el).backgroundColor") != 'rgb(32, 41, 88)'
+    if desktop.locator('.speech .advance[aria-label="Show full text"]').count():
+        desktop.keyboard.press('Space')
+    desktop.wait_for_selector('.speech .advance[aria-label="Next"]')
+    desktop.keyboard.press('Space')
+    desktop.locator('.speech .words').filter(has_text='Previously').wait_for(timeout=2000)
+    desktop.keyboard.press('Escape')
+    for name in ['Flickr','Spotify']:
+        item=desktop.locator('#item-'+name.lower())
+        assert item.locator('img').evaluate('img=>img.naturalWidth===32')
+        item.click()
+        desktop.locator('.link-prompt[open]').filter(has_text=name).wait_for(timeout=2000)
+        desktop.keyboard.press('Escape')
+        desktop.wait_for_selector('.link-prompt',state='detached')
+    desktop.locator('#item-github').click()
+    def check_choice(label):
+        desktop.wait_for_function('''label => {
+            const [yes,no] = document.querySelectorAll('.choices img');
+            const [active,other] = label === 'Yes' ? [yes,no] : [no,yes];
+            const a = active.getBoundingClientRect(), b = other.getBoundingClientRect();
+            return document.querySelector('.answer').innerText === label &&
+              a.width > 1.4*b.width && a.top < b.top;
+        }''',arg=label,timeout=2000)
+    check_choice('Yes')
+    desktop.keyboard.press('ArrowRight')
+    check_choice('No')
+    desktop.locator('.choices button').first.hover()
+    check_choice('Yes')
+    desktop.keyboard.press('ArrowRight')
+    desktop.keyboard.press('Enter')
+    desktop.wait_for_selector('.link-prompt',state='detached')
+    desktop.locator('canvas').click(position={'x':30,'y':60})
+    assert desktop.locator('.exit-stairs').count()==0
+    assert desktop.locator('.open-shelf .action-key.keyboard').is_visible()
+    assert desktop.locator('.exit-stairs .action-key').count() == 0
+    assert desktop.locator('.speech, .library').count() == 0
+    assert 'Curriculum' in desktop.locator('.open-shelf').inner_text()
+    desktop.locator('canvas').click(position={'x':30,'y':60})
+    desktop.keyboard.press('Space')
+    bio=desktop.locator('.curriculum[open]')
+    bio.wait_for(timeout=2000)
+    assert 'Vicente Matus' in bio.inner_text() and 'hip hop music' in bio.inner_text()
+    assert desktop.locator('.speech').count()==0
+    bio.get_by_role('link',name='Puente OS').click()
+    desktop.wait_for_selector('.link-prompt[open]')
+    desktop.keyboard.press('Escape')
+    bio.get_by_role('button',name='Close').click(timeout=2000)
+    desktop.keyboard.down('d')
+    desktop.wait_for_selector('#item-linkedin[data-near=true]',timeout=2500)
+    desktop.keyboard.up('d')
+    desktop.locator('.open-shelf[data-near=false]').click(timeout=2000)
+    desktop.locator('.curriculum[open]').filter(has_text='Vicente Matus').wait_for(timeout=2000)
+    desktop.keyboard.press('Escape')
+    desktop.keyboard.press('Space')
+    desktop.wait_for_selector('.link-prompt[open]')
+    desktop.context.route('https://linkedin.com/**',lambda route: route.fulfill(body='test'))
+    desktop.evaluate('''() => {
+        const open=window.open.bind(window);
+        window.open=(url,target)=>{
+            window.lastOpen={url,time:performance.now()};
+            return open(url,target);
+        };
+    }''')
+    for _ in range(2):
+        with desktop.expect_popup(timeout=3500) as popup:
+            started=desktop.evaluate('performance.now()')
+            desktop.keyboard.press('Space')
+            desktop.wait_for_selector('.link-loading[open] img',timeout=700)
+            assert 'LinkedIn' in desktop.locator('.link-loading').inner_text()
+            desktop.wait_for_timeout(450)
+            assert desktop.evaluate('!window.lastOpen')
+        result=desktop.evaluate('window.lastOpen')
+        assert result['time']-started >= 850
+        assert result['url']==desktop.locator('#item-linkedin').get_attribute('href')
+        popup.value.wait_for_url('https://linkedin.com/**',timeout=3000)
+        assert popup.value.evaluate('window.opener === null')
+        popup.value.close()
+        desktop.evaluate('window.lastOpen=null')
+    desktop.keyboard.press('Space')
+    desktop.wait_for_selector('.link-loading[open]')
+    desktop.keyboard.press('Escape')
+    desktop.wait_for_selector('.link-loading',state='detached')
+    desktop.wait_for_timeout(900)
+    assert desktop.evaluate('!window.lastOpen')
+    desktop.evaluate('window.open=()=>null')
+    desktop.keyboard.press('Space')
+    desktop.wait_for_selector('.link-loading a',timeout=2000)
+    desktop.locator('.link-loading button').click()
+    desktop.close()
+    print('Desktop tutorial, bookshelf, WASD and Space passed')
+
+    for js in [False, True]:
+        page = browser.new_page(java_script_enabled=js, viewport={'width':390,'height':844}, has_touch=True)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+        for route in ['', 'casa/']:
+            page.goto(base+route)
+            assert page.locator('#profile, .read, .skip, a[href="#profile"]').count() == 0
+            assert page.locator('[rel=canonical]').get_attribute('href') == 'https://vicentematus.cl/'
+            assert json.loads(page.locator('[type="application/ld+json"]').text_content())['@type']=='Person'
+            assert page.locator('.room canvas').is_visible() == js
+            if js:
+                page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
+                assert page.locator('canvas').evaluate('(c) => c.width === 960 && c.height === 640')
+                assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+            else:
+                assert 'Enable JavaScript' in page.locator('body').inner_text()
+            print(route,js,errors)
+            assert not errors
+        if js:
+            page.goto(base)
+            page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
+            assert page.locator('.instructions .touch img').is_visible()
+            page.locator('.tutorial .advance').tap()
+            page.wait_for_selector('.speech .words')
+            page.evaluate("window.open = () => null")
+            page.wait_for_selector('#item-github')
+            page.locator("#item-github").tap(force=True)
+            assert page.locator('.link-prompt').count()==0
+            page.keyboard.press('Escape')
+            page.locator("#item-github").tap()
+            page.locator(".choices button").first.tap()
+            assert page.locator('.link-loading').count()==0
+            assert page.evaluate("localStorage.getItem('casa.openWebLinks')") == "yes"
+            page.reload()
+            page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
+            assert page.locator('#item-github').is_hidden()
+            page.keyboard.down('Escape')
+            page.wait_for_selector('.speech .words',timeout=1500)
+            page.keyboard.down('Escape')
+            page.keyboard.up('Escape')
+            page.locator('.speech .words').filter(has_text='Vicente Matus').wait_for(timeout=1500)
+            assert page.locator('.room-items').is_hidden()
+            page.keyboard.press('Escape')
+            page.wait_for_selector(".open-shelf[data-near=true]")
+            page.evaluate("window.open = () => null")
+            page.locator("#item-github").tap()
+            assert not page.locator(".link-prompt").is_visible()
+            page.keyboard.press('Escape')
+            page.keyboard.press('e')
+            assert page.locator('.curriculum[open]').is_visible()
+            page.keyboard.press('Escape')
+
+            page.locator('.pad [aria-label="Left"]').hover()
+            page.mouse.down()
+            page.wait_for_selector('.open-shelf[data-near=false]',state='attached')
+            page.wait_for_timeout(650)
+            page.mouse.up()
+            page.locator('.open-shelf[data-near=false]').tap(timeout=2000)
+            page.locator('.curriculum[open]').filter(has_text='Vicente Matus').wait_for(timeout=2000)
+            page.keyboard.press('Escape')
+            page.locator('.action').tap()
+            assert page.locator('.village, .exit-stairs, .link-loading').count()==0
+            print('Mobile Casa exit locked, no touch loading delay')
+    browser.close()

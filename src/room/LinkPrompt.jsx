@@ -1,0 +1,72 @@
+import React, {useEffect, useRef, useState} from 'react';
+
+import {menuSound} from './menuSound';
+
+const destinations = {
+  'item-linkedin':'my LinkedIn profile',
+  'item-github':'my GitHub profile',
+  'item-x':'my X profile',
+  'item-flickr':'my Flickr photos',
+  'item-spotify':'my Spotify profile',
+  'item-blog':'my blog',
+};
+
+export default function LinkPrompt({link, audio, close, confirm}) {
+  const panel=useRef(null);
+  const buttons=useRef([]);
+  const [selected,select]=useState(0);
+  const email=link.protocol==='mailto:';
+  const destination=destinations[link.id] ?? link.hostname.replace(/^www\./,'');
+  useEffect(()=>{
+    const dialog=panel.current;
+    dialog.showModal();
+    return ()=>dialog.close();
+  },[]);
+
+  function choose(yes){
+    menuSound(audio,yes?'yes':'no');
+    if(yes) confirm();
+    close();
+  }
+
+  function navigate(event){
+    event.stopPropagation();
+    const key=event.key.toLowerCase();
+    const first=['arrowleft','arrowup','a','w'].includes(key);
+    const second=['arrowright','arrowdown','d','s'].includes(key);
+    if(first || second){
+      event.preventDefault();
+      buttons.current[first ? 0 : 1].focus();
+    } else if(['e','enter',' '].includes(key)){
+      event.preventDefault();
+      if(!event.repeat) choose(selected===0);
+    }
+  }
+
+  return <dialog ref={panel} className="link-prompt" aria-labelledby="question" lang="en"
+    onMouseDown={event=>{if(!event.target.closest("button")) event.preventDefault()}}
+    onCancel={()=>choose(false)} onKeyDown={navigate}>
+    <div className="speech">
+      <span className="speaker"><img src="/casa/art/speaker.gif" alt=""/></span>
+      <div className="words" id="question">
+        {email ? <>Open your email app to write to me?<br/><strong>{link.pathname}</strong></>
+          : <>Open <strong>{destination}</strong><br/>in a new tab?</>}
+      </div>
+    </div>
+    <div className="choices">
+      {['Yes','No'].map((label,i)=>
+        <button key={label} aria-label={label} data-selected={selected===i} ref={node=>{buttons.current[i]=node}}
+          onPointerMove={event=>{
+            if(event.pointerType==='mouse') event.currentTarget.focus();
+          }}
+          onFocus={()=>{
+            if(selected!==i) menuSound(audio,'move');
+            select(i);
+          }}
+          onClick={()=>choose(i===0)}>
+          <img src={'/casa/art/'+label.toLowerCase()+'.gif'} alt=""/>
+        </button>)}
+      <span className="answer" aria-hidden="true">{selected===0?'Yes':'No'}</span>
+    </div>
+  </dialog>;
+}

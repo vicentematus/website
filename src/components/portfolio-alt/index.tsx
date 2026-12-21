@@ -40,7 +40,7 @@ const PortfolioAlt = () => {
             role="list"
             className="grid grid-cols-1 gap-6 px-2 sm:grid-cols-2  md:grid-cols-3"
           >
-            {projectsInt.map((project: Project) => (
+            {Array.isArray(projectsInt) && projectsInt.map((project: Project) => (
               <CardAlt key={project.id} project={project} />
             ))}
           </ul>

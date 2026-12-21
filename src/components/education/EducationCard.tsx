@@ -1,6 +1,7 @@
 import Image from "next/image";
+import type { portfolio } from "src/utils/portfolio";
 
-const EducationCard: React.FC = ({ item }) => {
+const EducationCard: React.FC<{ item: (typeof portfolio.education)[number] }> = ({ item }) => {
   const { image, institution, start_date, end_date, description } = item;
   return (
     <div className="relative flex items-center space-x-3 rounded-lg   bg-gray-900 px-6 py-5 shadow-sm focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 ">

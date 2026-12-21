@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vicente Matus · Bosque 01</title>
+  <link rel="stylesheet" href="css/fonts/stylesheet.css">
+  <link rel="stylesheet" href="css/fonts/golden-sun-stylesheet.css">
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#perfil"><img src="images/iconos/speech-golden-sun.png" alt="">vicentemuts</a>
+    <nav>
+      <a href="archive.html#sobre-mi"><img src="images/iconos/text-certificates.png" alt="">About me</a>
+      <a href="archive.html#proyectos"><img src="images/sword-martin.svg" alt="">Projects</a>
+      <a href="mailto:soy@vicentematus.cl"><img src="images/iconos/mail.png" alt="">Contact</a>
+    </nav>
+  </header>
+  <main id="perfil">
+    <h1><span class="hello">Hi, I’m</span> Vicente <span>Matus</span></h1>
+    <figure aria-label="Vicente, a skeleton holding a sword and shield on a tree branch">
+      <figcaption>
+        <span class="hearts" aria-label="Three lives"><i></i><i></i><i></i></span>
+        01 · Bosque
+        <span class="score"><img src="images/iconos/relleno-coin.svg" alt="Coins"> × 03</span>
+        <button type="button" aria-label="Pause animations" title="Pause animations" hidden></button>
+      </figcaption>
+      <div class="stage" aria-hidden="true">
+        <img class="forest" src="images/background-2.png" alt="">
+        <div class="player">
+          <span class="tag"><img src="images/mi-cabeza.svg" alt="">@vicentemuts</span>
+          <img class="skeleton" src="images/muerto-por-dentro-mentira-estoy-bien.svg" alt="">
+        </div>
+        <div class="coins">
+          <img src="images/iconos/relleno-coin.svg" alt="">
+          <img src="images/iconos/relleno-coin.svg" alt="">
+          <img src="images/iconos/relleno-coin.svg" alt="">
+        </div>
+        <img class="sword" src="images/sword-martin.svg" alt="">
+        <img class="skull" src="images/mi-cabeza.svg" alt="">
+      </div>
+    </figure>
+  </main>
+  <footer><a href="archive.html#sobre-mi">Keep exploring</a></footer>
+  <script>
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const button = document.querySelector('button');
+    const stage = document.querySelector('.stage');
+    function setPaused(paused) {
+      document.body.classList.toggle('paused', paused);
+      button.title = paused ? 'Resume animations' : 'Pause animations';
+      button.setAttribute('aria-label', button.title);
+      stage.style.removeProperty('--shift');
+    }
+    setPaused(motion.matches);
+    button.hidden = false;
+    button.onclick = () => setPaused(!document.body.classList.contains('paused'));
+    motion.onchange = () => setPaused(motion.matches);
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || document.body.classList.contains('paused')) return;
+      const offset = (event.clientX / innerWidth - 0.5) * 2;
+      stage.style.setProperty('--shift', offset * 1.4 + '%');
+    });
+    document.documentElement.onpointerleave = () => stage.style.removeProperty('--shift');
+  </script>
+  <script>
+    if (new URLSearchParams(location.search).get("from") === "casa") {
+      const link = document.querySelector("footer a");
+      link.href = "/casa/?from=forest";
+      link.textContent = "Back to Casa";
+    }
+  </script>
+</body>
+</html>

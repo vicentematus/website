@@ -6,7 +6,7 @@ const social = [
   {
     name: "GitHub",
     href: "https://github.com/vicentematus/",
-    icon: (props) => (
+    icon: (props: React.SVGProps<SVGSVGElement>) => (
       <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
         <path
           fillRule="evenodd"
@@ -19,7 +19,7 @@ const social = [
   {
     name: "Dribbble",
     href: "https://dribbble.com/vicentematus",
-    icon: (props) => (
+    icon: (props: React.SVGProps<SVGSVGElement>) => (
       <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
         <path
           fillRule="evenodd"
