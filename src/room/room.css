@@ -19,8 +19,7 @@ small { color:#b7b9df; margin-top:.25em }
    width:min(100%, 110svh, max(270px, var(--available) * 1.5));
  }
  .controls { display:flex; align-items:center; justify-content:space-evenly; padding:var(--pad-gap) 0; touch-action:none }
- /* Keep native long-press menus off the gamepad, including Safari's image callout. */
- .controls, .controls * {
+ .game, .game * {
    -webkit-touch-callout:none;
    -webkit-user-select:none;
    user-select:none;
