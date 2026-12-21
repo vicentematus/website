@@ -11,10 +11,17 @@ small { color:#b7b9df; margin-top:.25em }
 .controls { display:none }
 @media (pointer:coarse), (max-width:760px) {
  .room { width:min(100%, 110svh) }
- .controls { display:flex; align-items:center; justify-content:space-evenly; padding:12px 0 20px; touch-action:none; user-select:none }
+ .controls { display:flex; align-items:center; justify-content:space-evenly; padding:12px 0 20px; touch-action:none }
+ /* Keep native long-press menus off the gamepad, including Safari's image callout. */
+ .controls, .controls * {
+   -webkit-touch-callout:none;
+   -webkit-user-select:none;
+   user-select:none;
+ }
+ .controls button * { pointer-events:none }
  .pad { display:grid; grid-template:repeat(3,48px) / repeat(3,48px); background:url(/casa/art/pad.svg) center/contain no-repeat }
  .controls button { display:grid; place-items:center; padding:0; background:none; border:0; box-shadow:none; -webkit-tap-highlight-color:transparent }
- .controls img { height:24px; image-rendering:pixelated; pointer-events:none }
+ .controls img { height:24px; image-rendering:pixelated }
  .pad button:first-child { grid-area:1/2 }
  .pad button:first-child img { transform:translateY(6px) }
  .pad button:nth-child(2) { grid-area:2/1 }

@@ -9,7 +9,7 @@ import LinkPrompt from './LinkPrompt';
 import Curriculum from './Curriculum';
 import Dialogue from './Dialogue';
 import {objects,nearbyObject} from './objects';
-import {intro as start} from './intro';
+import {intro as start, career, events, interests} from './intro';
 
 // Keep the controls page separate from the biography and village dialogue.
 const exitLocked=true;
@@ -183,10 +183,10 @@ export default function Room(){
       keys.clear();
       if(id==='home') return changeScene(false);
       if(id==='forest') return window.location.assign('/hero.html?from=casa');
-      if(id==='events') return setDialog(start.slice(3,5));
-      if(id==='career') return setDialog(start.slice(0,3));
+      if(id==='events') return setDialog(events);
+      if(id==='career') return setDialog(career);
       if(id==='photos' || id==='music'){
-        const link=start[5][id==='photos'?1:3];
+        const link=interests[id==='photos'?1:3];
         return setDialog([[id==='photos'?'I like to ':'I love ',link]]);
       }
       if(id) return document.getElementById('item-'+id).click();
@@ -337,7 +337,7 @@ export default function Room(){
         else window.open(link.href,'_blank','noopener,noreferrer');
       }}/>}
     {loadingLink && <LinkLoading link={loadingLink} clear={setLoadingLink}/>}
-    <div className="controls">
+    <div className="controls" onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()}>
       <div className="pad">{['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].map((key,i)=>
         <button key={key} aria-label={['Up','Left','Down','Right'][i]}
           onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);input.current.press(key)}}

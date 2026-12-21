@@ -44,8 +44,10 @@ with sync_playwright() as pw:
     if desktop.locator('.speech .advance[aria-label="Show full text"]').count():
         desktop.keyboard.press('Space')
     desktop.wait_for_selector('.speech .advance[aria-label="Next"]')
+    assert 'Chile’s largest hackathon' in desktop.locator('.speech .words').inner_text()
+    assert 'Velum Labs' in desktop.locator('.speech .words').inner_text()
     desktop.keyboard.press('Space')
-    desktop.locator('.speech .words').filter(has_text='Previously').wait_for(timeout=2000)
+    desktop.locator('.speech .words').filter(has_text='founding engineer').wait_for(timeout=2500)
     desktop.keyboard.press('Escape')
     for name in ['Flickr','Spotify']:
         item=desktop.locator('#item-'+name.lower())
@@ -140,7 +142,8 @@ with sync_playwright() as pw:
             page.goto(base+route)
             assert page.locator('#profile, .read, .skip, a[href="#profile"]').count() == 0
             assert page.locator('[rel=canonical]').get_attribute('href') == 'https://vicentematus.cl/'
-            assert json.loads(page.locator('[type="application/ld+json"]').text_content())['@type']=='Person'
+            person = json.loads(page.locator('[type="application/ld+json"]').text_content())
+            assert person['@type']=='Person' and person['worksFor']['name']=='Puente OS'
             assert page.locator('.room canvas').is_visible() == js
             if js:
                 page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
@@ -184,6 +187,16 @@ with sync_playwright() as pw:
             assert page.locator('.curriculum[open]').is_visible()
             page.keyboard.press('Escape')
 
+            buttons = page.locator('.controls button')
+            assert buttons.count() == 5
+            for button in buttons.all():
+                assert button.evaluate("""button => {
+                    const sprite = button.querySelector('img')
+                    return getComputedStyle(button).userSelect === 'none'
+                        && getComputedStyle(sprite).pointerEvents === 'none'
+                        && ['contextmenu', 'dragstart'].every(type =>
+                            !sprite.dispatchEvent(new Event(type, {bubbles:true, cancelable:true})))
+                }""")
             page.locator('.pad [aria-label="Left"]').hover()
             page.mouse.down()
             page.wait_for_selector('.open-shelf[data-near=false]',state='attached')
