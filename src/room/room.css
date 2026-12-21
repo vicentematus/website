@@ -104,7 +104,7 @@ small { color:#b7b9df; margin-top:.25em }
   outline:.2cqw solid #ffdf7d; background:#202958; color:#ffdf7d;
 }
 
-#item-github[data-near=true] span,
+#item-spotify[data-near=true] span,
 .room-items:has(+ .speech) :is(#item-blog,#item-email) span {
   position:absolute; bottom:105%;
 }
