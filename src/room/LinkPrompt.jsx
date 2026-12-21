@@ -4,12 +4,12 @@ import Gamepad from './Gamepad';
 import {menuSound} from './menuSound';
 
 const destinations = {
-  'item-linkedin':'my LinkedIn profile',
-  'item-github':'my GitHub profile',
-  'item-x':'my X profile',
-  'item-flickr':'my Flickr photos',
-  'item-spotify':'my Spotify profile',
-  'item-blog':'my blog',
+  'item-linkedin':'Vicente’s LinkedIn profile',
+  'item-github':'Vicente’s GitHub profile',
+  'item-x':'Vicente’s X profile',
+  'item-flickr':'Vicente’s Flickr photos',
+  'item-spotify':'Vicente’s Spotify profile',
+  'item-blog':'Vicente’s blog',
 };
 
 export default function LinkPrompt({link, audio, close, confirm}) {
@@ -54,7 +54,7 @@ export default function LinkPrompt({link, audio, close, confirm}) {
     <div className="prompt-scene">
       <div className="speech">
         <div className="words" id="question">
-          {email ? <>Open your email app to write to me?<br/><strong>{link.pathname}</strong></>
+          {email ? <>Open your email app to write to Vicente?<br/><strong>{link.pathname}</strong></>
             : <>Open <strong>{destination}</strong><br/>in a new tab?</>}
         </div>
       </div>
