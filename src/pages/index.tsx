@@ -226,7 +226,7 @@ export default function Home() {
             <a href="https://linkedin.com/in/vicentematus?ref=vicentematus.cl">
               LinkedIn
             </a>{" "}
-            ·{" "}
+            · <a href="https://x.com/vicentematuss">X</a> ·{" "}
             <a
               href="https://notas.vicentematus.cl/?ref=vicentematus.cl"
               hrefLang="es"
