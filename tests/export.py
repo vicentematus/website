@@ -62,7 +62,7 @@ with sync_playwright() as pw:
             const [yes,no] = document.querySelectorAll('.choices img');
             const [active,other] = label === 'Yes' ? [yes,no] : [no,yes];
             const a = active.getBoundingClientRect(), b = other.getBoundingClientRect();
-            return document.querySelector('.answer').innerText === label &&
+            return document.querySelector('.choices [data-selected=true] .answer').innerText === label &&
               a.width > 1.4*b.width && a.top < b.top;
         }''',arg=label,timeout=2000)
     check_choice('Yes')
@@ -165,7 +165,21 @@ with sync_playwright() as pw:
             assert page.locator('.link-prompt').count()==0
             page.keyboard.press('Escape')
             page.locator("#item-github").tap()
-            page.locator(".choices button").first.tap()
+            prompt=page.locator('.link-prompt')
+            assert prompt.locator('.speaker').count()==0
+            assert prompt.locator('.answer').all_inner_texts()==['Yes','No']
+            scene=page.locator('.scene').bounding_box()
+            shade=prompt.locator('.prompt-scene').bounding_box()
+            assert all(abs(shade[k]-scene[k])<1 for k in scene)
+            prompt.get_by_role('button',name='Right').tap()
+            assert prompt.locator('[data-selected=true]').inner_text()=='No'
+            prompt.locator('.action').tap()
+            assert not prompt.count()
+            assert not page.evaluate("localStorage.getItem('casa.openWebLinks')")
+            page.locator("#item-github").tap()
+            prompt.get_by_role('button',name='No',exact=True).tap()
+            page.locator("#item-github").tap()
+            prompt.get_by_role('button',name='Yes',exact=True).tap()
             assert page.locator('.link-loading').count()==0
             assert page.evaluate("localStorage.getItem('casa.openWebLinks')") == "yes"
             page.reload()

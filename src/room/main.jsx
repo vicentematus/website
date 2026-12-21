@@ -6,6 +6,7 @@ import {followCamera} from './camera';
 import {menuSound} from './menuSound';
 import {illuminate} from './effects';
 import LinkLoading from './LinkLoading';
+import Gamepad from './Gamepad';
 import LinkPrompt from './LinkPrompt';
 import Curriculum from './Curriculum';
 import Dialogue from './Dialogue';
@@ -343,14 +344,7 @@ export default function Room(){
         else window.open(link.href,'_blank','noopener,noreferrer');
       }}/>}
     {loadingLink && <LinkLoading link={loadingLink} clear={setLoadingLink}/>}
-    <div className="controls" onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()}>
-      <div className="pad">{['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].map((key,i)=>
-        <button key={key} aria-label={['Up','Left','Down','Right'][i]}
-          onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);input.current.press(key)}}
-          onLostPointerCapture={()=>input.current.release(key)}><img alt="" draggable="false" src={'/casa/art/'+['arrow','arrow-left','arrow','arrow-right'][i]+'.gif'}/></button>)}</div>
-      <button className="action" onClick={()=>input.current.press('e')}>
-        <span><img src="/casa/art/A.gif" alt="" draggable="false"/></span>Explore
-      </button>
-    </div>
+    <Gamepad label="Explore" onDirection={key=>input.current.press(key)}
+      onRelease={key=>input.current.release(key)} onAction={()=>input.current.press('e')}/>
   </>;
 }
