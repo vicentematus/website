@@ -147,6 +147,11 @@ with sync_playwright() as pw:
         if js:
             page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
             assert page.locator('canvas').evaluate('(c) => c.width === 960 && c.height === 640')
+            signature=page.locator('.signature')
+            assert signature.inner_text()=='Vicente Matus'
+            assert signature.locator('img').get_attribute('src')=='/room/art/mars.gif'
+            box=signature.bounding_box()
+            assert 0 <= box['y'] and box['y']+box['height'] <= page.locator('.scene').bounding_box()['y']
             assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
         else:
             assert 'Enable JavaScript' in page.locator('body').inner_text()
@@ -165,6 +170,7 @@ with sync_playwright() as pw:
             page.keyboard.press('Escape')
             page.locator("#item-github").tap()
             prompt=page.locator('.link-prompt')
+            assert signature.bounding_box()==box
             assert prompt.locator('.speaker').count()==0
             assert prompt.locator('.answer').all_inner_texts()==['Yes','No']
             scene=page.locator('.scene').bounding_box()
@@ -200,6 +206,15 @@ with sync_playwright() as pw:
             assert page.locator('.curriculum[open]').is_visible()
             page.keyboard.press('Escape')
 
+            assert page.locator('.controls').evaluate("""area => {
+                const pad = area.querySelector('.pad')
+                const {left, top, right, bottom} = pad.getBoundingClientRect()
+                const corners = [left+4,right-4].flatMap(x =>
+                    [top+4,bottom-4].map(y => document.elementFromPoint(x,y)))
+                return corners.every(el => el === pad)
+                    && [area,...corners].every(el => ['touchstart','selectstart','contextmenu'].every(type =>
+                        !el.dispatchEvent(new Event(type, {bubbles:true, cancelable:true}))))
+            }""")
             buttons = page.locator('.controls button')
             assert buttons.count() == 5
             for button in buttons.all():

@@ -1,6 +1,23 @@
+import {useEffect, useRef} from 'react';
+
 export default function Gamepad({onDirection, onRelease, onAction, label}) {
+  const controls=useRef(null);
+  useEffect(()=>{
+    const area=controls.current;
+    const preventSelection=event=>event.preventDefault();
+    const preventHold=event=>{
+      if(!event.target.closest('.action') && event.cancelable) event.preventDefault();
+    };
+    area.addEventListener('touchstart',preventHold,{passive:false});
+    area.addEventListener('selectstart',preventSelection);
+    return ()=>{
+      area.removeEventListener('touchstart',preventHold);
+      area.removeEventListener('selectstart',preventSelection);
+    };
+  },[]);
+
   return (
-    <div className="controls" onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()}>
+    <div ref={controls} className="controls" onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()}>
       <div className="pad">{['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].map((key,i)=>
         <button key={key} aria-label={['Up','Left','Down','Right'][i]}
           onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);onDirection(key)}}

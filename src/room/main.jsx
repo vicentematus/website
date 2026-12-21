@@ -295,6 +295,10 @@ export default function Room(){
   const itemsLocked=Boolean(dialog || pendingLink || loadingLink);
   const active=itemsLocked ? null : nearby;
   return <>
+    <div className="signature" hidden={Boolean(outside || dialog || pendingLink)}>
+      <img src="/room/art/mars.gif" alt=""/>
+      {start[0][1].text}
+    </div>
     <div className="scene" onClick={requestLink} onAuxClick={requestLink}>
     <div className="world">
     <canvas ref={canvas} width="960" height="640" aria-label={(outside?"Village":"Room")+". Use arrow keys or WASD to move and Space to interact."}/>
@@ -326,11 +330,6 @@ export default function Room(){
         </a>)}
     </nav>
     </div>
-    {!outside && !dialog && !pendingLink &&
-      <div className="signature">
-        <img src="/room/art/mars.gif" alt=""/>
-        {start[0][1].text}
-      </div>}
     {dialog===start ? <Curriculum close={()=>setDialog(null)}/> :
       dialog && <Dialogue advanceRef={advance} key={dialog===opening?"opening":JSON.stringify(dialog)} line={dialog} input={input}
       onGreeting={dialog===opening ? setGreeted : undefined} close={()=>setDialog(null)}/>}

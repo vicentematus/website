@@ -14,10 +14,11 @@ small { color:#b7b9df; margin-top:.25em }
  .room {
    --pad-size:clamp(40px, 10svh, 48px);
    --pad-gap:clamp(6px, 2svh, 16px);
-   /* Reserve the gamepad's height before fitting the 3:2 scene. */
-   --available:calc(100svh - 3 * var(--pad-size) - 2 * var(--pad-gap));
-   width:min(100%, 110svh, max(270px, var(--available) * 1.5));
+   --name-height:clamp(38px,12svh,100px);
+   --available:calc(100svh - var(--name-height) - 3 * var(--pad-size) - 2 * var(--pad-gap));
+   width:min(100%, 110svh, var(--available) * 1.5);
  }
+ .link-prompt::before { content:""; height:var(--name-height) }
  .controls { display:flex; align-items:center; justify-content:space-evenly; padding:var(--pad-gap) 0; touch-action:none }
  .game, .game * {
    -webkit-touch-callout:none;
@@ -226,10 +227,17 @@ small { color:#b7b9df; margin-top:.25em }
 }
 
 .signature {
-  position:absolute; right:3%; bottom:4%;
+  position:absolute; right:3%; bottom:4%; z-index:1;
   display:flex; align-items:center; gap:.25em; pointer-events:none;
   font-size:clamp(12px,2.65cqw,38px); color:#ffdf79;
   text-shadow:0 .09em #71401a;
+}
+.signature[hidden] { display:none }
+@media (pointer:coarse), (max-width:760px) {
+  .room > .signature {
+    display:flex; position:static; justify-content:center;
+    height:var(--name-height); font-size:min(5cqw,3.5svh,26px);
+  }
 }
 .signature img { width:2.6em; image-rendering:pixelated }
 
