@@ -59,7 +59,7 @@ function Speech({parts,input,close,next,onGreeting,advanceRef}) {
       const letter=text[n++];
       if(!reduced) setCount(n);
       if(/[\p{L}\d]/u.test(letter)) chirp(input.current?.audio(),n);
-      if(n<text.length) timer.current=setTimeout(type,/[,.!?]/.test(letter)?155:54);
+      if(n<text.length) timer.current=setTimeout(type,/[,.!?]/.test(letter)?155:45);
     }
     setCount(reduced ? text.length : 0);
     timer.current=setTimeout(type,80);
