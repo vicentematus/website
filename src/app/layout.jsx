@@ -5,7 +5,7 @@ import '../room/room.css';
 
 const title = 'Vicente Matus';
 const description = 'Vicente is a technologist who loves analog photography and hip hop music.';
-const images = [{url:'/vicente-matus.png',width:1200,height:630,alt:'Vicente Matus with Isaac from Golden Sun'}];
+const images = [{url:'/room/social.jpg',width:960,height:640,alt:'Vicente Matus’s pixel art room'}];
 
 export const metadata = {
   icons:{icon:'/room/art/book.gif'},
