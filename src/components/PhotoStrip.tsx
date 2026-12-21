@@ -133,7 +133,7 @@ export default function PhotoStrip({
           <a href={`${flickr}/?ref=vicentematus.cl`}>take photos</a> and love{" "}
           <a
             className="whitespace-nowrap"
-            href="https://open.spotify.com/user/matusvicente?si=68ecaecd0a76408b"
+            href="https://open.spotify.com/user/matusvicente"
           >
             <Image
               src="/img/logos/wu-tang.png"
