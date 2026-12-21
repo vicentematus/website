@@ -20,7 +20,7 @@ export const events = [
     ' and ', link('this', 'https://www.linkedin.com/feed/update/urn:li:activity:7416902475401641984/?ref=vicentematus.cl'), '.'],
 ];
 export const interests = ['I also like to ', link('take photos', flickr, 'flickr.png'),
-    ' and love ', link('hip hop music', spotify, 'spotify.png'), '.'];
+    ' and love ', link('hip hop culture', spotify, 'spotify.png'), '.'];
 
 export const intro = [
   ['Hi, I’m ', link('Vicente Matus', 'https://vicentematus.cl/'), '.\n', ...events[0]],

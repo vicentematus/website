@@ -152,7 +152,7 @@ export default function Home() {
         <title>Vicente Matus - Founding Engineer</title>
         <meta
           name="description"
-          content="Vicente is a technologist who loves analog photography and hip hop music."
+          content="Vicente is a technologist who loves analog photography and hip hop culture."
         />
         <link rel="icon" href="/img/favicon.ico" />
       </Head>

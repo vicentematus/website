@@ -143,7 +143,7 @@ export default function PhotoStrip({
               unoptimized
               className="mr-[0.25em] inline-block w-[1.1em] align-[-0.16em]"
             />
-            hip hop music
+            hip hop culture
           </a>
           .
         </p>

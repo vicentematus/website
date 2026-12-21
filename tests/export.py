@@ -83,7 +83,7 @@ with sync_playwright() as pw:
     desktop.keyboard.press('Space')
     bio=desktop.locator('.curriculum[open]')
     bio.wait_for(timeout=2000)
-    assert 'Vicente Matus' in bio.inner_text() and 'hip hop music' in bio.inner_text()
+    assert 'Vicente Matus' in bio.inner_text() and 'hip hop culture' in bio.inner_text()
     assert desktop.locator('.speech').count()==0
     bio.get_by_role('link',name='Puente OS').click()
     desktop.wait_for_selector('.link-prompt[open]')

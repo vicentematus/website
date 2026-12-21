@@ -4,7 +4,7 @@ import './style.css';
 import '../room/room.css';
 
 const title = 'Vicente Matus';
-const description = 'Vicente is a technologist who loves analog photography and hip hop music.';
+const description = 'Vicente is a technologist who loves analog photography and hip hop culture.';
 const images = [{url:'/vicente-matus-psynergy.png',width:1200,height:630,alt:'Vicente Matus beside a pixel art portrait on a navy Psynergy Stone background'}];
 
 export const metadata = {
