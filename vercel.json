@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/casa",
+      "source": "/casa/",
       "destination": "/",
       "permanent": true
     },
