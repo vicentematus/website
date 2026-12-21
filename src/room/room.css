@@ -1,7 +1,8 @@
 * { box-sizing:border-box }
 .game { margin:0; background:#060508; color:#fff5d8; display:grid; place-items:center; min-height:100svh; font:20px golden_sunregular, monospace }
 .room { width:min(100%, 150svh); position:relative; container-type:inline-size }
-.scene { position:relative }
+.scene { position:relative; overflow:clip }
+.world { position:relative; transform-origin:top left; will-change:transform }
 canvas { display:block; width:100%; image-rendering:pixelated }
 .game button, .game a { font:inherit; color:#ffdb79; cursor:pointer }
 button { background:#171936; border:3px solid #daa54f; box-shadow:0 0 0 3px #4f3524 }
@@ -112,7 +113,7 @@ small { color:#b7b9df; margin-top:.25em }
 }
 
 #item-spotify[data-near=true] span,
-.room-items:has(+ .speech) :is(#item-blog,#item-email) span {
+.scene:has(> .speech) .room-items :is(#item-blog,#item-email) span {
   position:absolute; bottom:105%;
 }
 
@@ -249,3 +250,13 @@ small { color:#b7b9df; margin-top:.25em }
   .curriculum h2 { font-size:clamp(14px,4.5vw,19px) }
   .curriculum button { font-size:.8em }
 }
+
+/* Leave the whole walking area above the dialogue unobstructed. */
+.scene > .speech:not(.tutorial) {
+  width:96%; left:2%; display:flex; align-items:center; gap:1.4cqw;
+  padding:.6cqw 4cqw .6cqw .8cqw; font-size:3.15cqw;
+}
+.scene .speaker {
+  position:static; flex:none; width:12cqw; height:12cqw; border-width:1.1cqw;
+}
+.scene .words { min-width:0 }

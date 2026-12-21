@@ -73,13 +73,13 @@ with sync_playwright() as pw:
     desktop.keyboard.press('ArrowRight')
     desktop.keyboard.press('Enter')
     desktop.wait_for_selector('.link-prompt',state='detached')
-    desktop.locator('canvas').click(position={'x':30,'y':60})
+    desktop.locator('canvas').click(position={'x':180,'y':60})
     assert desktop.locator('.exit-stairs').count()==0
     assert desktop.locator('.open-shelf .action-key.keyboard').is_visible()
     assert desktop.locator('.exit-stairs .action-key').count() == 0
     assert desktop.locator('.speech, .library').count() == 0
     assert 'Curriculum' in desktop.locator('.open-shelf').inner_text()
-    desktop.locator('canvas').click(position={'x':30,'y':60})
+    desktop.locator('canvas').click(position={'x':180,'y':60})
     desktop.keyboard.press('Space')
     bio=desktop.locator('.curriculum[open]')
     bio.wait_for(timeout=2000)

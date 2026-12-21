@@ -13,9 +13,9 @@ export const career = [
 ];
 export const events = [
   ['I hosted ', link('Chile’s largest hackathon', 'https://hackinfrafuturo.cl/recap?ref=vicentematus.cl'),
-    ' with ', company('Indies.la', 'indies.la', 'indies.svg'), ' and ',
-    company('Velum Labs', 'www.velum-labs.com', 'velum.svg'), ' (backed by ',
-    {text:'Y Combinator', icon:'yc.png', iconOnly:true, href:'https://www.ycombinator.com/companies/velum-labs/?ref=vicentematus.cl'}, ').'],
+    ' with ', company('Velum Labs', 'www.velum-labs.com', 'velum.svg'), ' (backed by ',
+    {text:'Y Combinator', icon:'yc.png', iconOnly:true, href:'https://www.ycombinator.com/companies/velum-labs/?ref=vicentematus.cl'}, ') and ',
+    company('Indies.la', 'indies.la', 'indies.svg'), '.'],
   ['I’ve also hosted a few other events, like ', link('this one', 'https://2026.hack.indies.la/?ref=vicentematus.cl'),
     ' and ', link('this', 'https://www.linkedin.com/feed/update/urn:li:activity:7416902475401641984/?ref=vicentematus.cl'), '.'],
 ];

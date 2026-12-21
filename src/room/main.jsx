@@ -2,6 +2,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 import {villageScene, stops, closestStop, walkable} from './village';
+import {followCamera} from './camera';
 import {menuSound} from './menuSound';
 import {illuminate} from './effects';
 import LinkLoading from './LinkLoading';
@@ -140,6 +141,7 @@ export default function Room(){
   useEffect(()=>{
     if(new URLSearchParams(window.location.search).get('from')==='forest') setDialog(null);
     const c=canvas.current.getContext('2d');
+    const camera=followCamera(canvas.current.parentElement);
     c.imageSmoothingEnabled=false;
     const image=new Image(), isaac=new Image(), flame=new Image();
     let draw, frame, audio, x=504, y=192, row=2, mirror=1, last=0, distance=0, steps=0;
@@ -243,7 +245,7 @@ export default function Room(){
       last=now;
       let dx=0,dy=0;
       for(const key of keys){dx+=directions[key][0];dy+=directions[key][1]}
-      const speed=250*dt/(Math.hypot(dx,dy)||1);
+      const speed=275*dt/(Math.hypot(dx,dy)||1);
       const ox=x,oy=y;
       // Rows are south, southeast, east, northeast and north. Mirror for west.
       if(dx || dy){
@@ -261,6 +263,7 @@ export default function Room(){
       distance+=moved;
       if(distance>=38){footstep(audio);distance-=38;steps++}
       const column=moved ? 1+(steps%2)*3+Math.floor(distance*3/38) : 0;
+      camera.update(x,y,dt,reduced.matches);
       (outdoors?landscape:draw)(c,x,y,row,mirror,column,reduced.matches ? 0 : now);
       frame=requestAnimationFrame(tick);
     }
@@ -280,6 +283,7 @@ export default function Room(){
     window.addEventListener('blur',reset);
     return ()=>{
       disposed=true;
+      camera.disconnect();
       cancelAnimationFrame(frame);
       audio?.close();
       window.removeEventListener('keydown',down);
@@ -291,6 +295,7 @@ export default function Room(){
   const active=itemsLocked ? null : nearby;
   return <>
     <div className="scene" onClick={requestLink} onAuxClick={requestLink}>
+    <div className="world">
     <canvas ref={canvas} width="960" height="640" aria-label={(outside?"Village":"Casa de Vicente")+". Use arrow keys or WASD to move and Space to interact."}/>
     {outside ? <div inert={itemsLocked} className="village" aria-label="Village">
       {stops.map(([id,label,x,y])=>
@@ -319,6 +324,7 @@ export default function Room(){
           <span>{active===id && <ActionKey/>}{label}</span>
         </a>)}
     </nav>
+    </div>
     {!outside && !dialog && !pendingLink &&
       <div className="signature">
         <img src="/casa/art/mars.gif" alt=""/>
