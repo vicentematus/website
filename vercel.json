@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/casa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/en",
       "destination": "/",
       "permanent": true

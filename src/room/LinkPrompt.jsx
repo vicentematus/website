@@ -69,7 +69,7 @@ export default function LinkPrompt({link, audio, close, confirm}) {
               select(i);
             }}
             onClick={()=>choose(i===0)}>
-            <img src={'/casa/art/'+label.toLowerCase()+'.gif'} draggable="false" alt=""/>
+            <img src={'/room/art/'+label.toLowerCase()+'.gif'} draggable="false" alt=""/>
             <span className="answer">{label}</span>
           </button>)}
       </div>

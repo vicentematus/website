@@ -28,7 +28,7 @@ export default function LinkLoading({link, clear}){
       <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={()=>clear(null)}>Open {name} ↗</a>
       <button onClick={()=>clear(null)}>Cancel</button>
     </> : <span role="status">
-      <img src="/casa/art/psynergy-stone.gif" alt=""/>
+      <img src="/room/art/psynergy-stone.gif" alt=""/>
       Opening {name}{email?'…':' in a new tab…'}
     </span>}
   </dialog>;

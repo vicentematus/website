@@ -1,6 +1,6 @@
 // Village coordinates are in the 480 x 320 terrain grid, anchored at the feet.
 export const stops = [
-  ['home','Casa',72,137], ['email','Contact',136,125],
+  ['home','Home',72,137], ['email','Contact',136,125],
   ['career','Career',178,100], ['github','GitHub',87,225],
   ['photos','Photos',164,205], ['music','Music',244,157],
   ['events','Events',374,131], ['blog','Blog',386,239],
@@ -35,7 +35,7 @@ export async function villageScene(isaac){
   const art={};
   await Promise.all(names.split(' ').map(async name=>{
     const img=new Image();
-    img.src='/casa/'+(['email','x'].includes(name)?'art':'village')+'/'+name+'.gif';
+    img.src='/room/'+(['email','x'].includes(name)?'art':'village')+'/'+name+'.gif';
     await img.decode();
     art[name]=img;
   }));

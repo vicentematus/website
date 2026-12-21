@@ -138,21 +138,20 @@ with sync_playwright() as pw:
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
-        for route in ['', 'casa/']:
-            page.goto(base+route)
-            assert page.locator('#profile, .read, .skip, a[href="#profile"]').count() == 0
-            assert page.locator('[rel=canonical]').get_attribute('href') == 'https://vicentematus.cl/'
-            person = json.loads(page.locator('[type="application/ld+json"]').text_content())
-            assert person['@type']=='Person' and person['worksFor']['name']=='Puente OS'
-            assert page.locator('.room canvas').is_visible() == js
-            if js:
-                page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
-                assert page.locator('canvas').evaluate('(c) => c.width === 960 && c.height === 640')
-                assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
-            else:
-                assert 'Enable JavaScript' in page.locator('body').inner_text()
-            print(route,js,errors)
-            assert not errors
+        page.goto(base)
+        assert page.locator('#profile, .read, .skip, a[href="#profile"]').count() == 0
+        assert page.locator('[rel=canonical]').get_attribute('href') == 'https://vicentematus.cl/'
+        person = json.loads(page.locator('[type="application/ld+json"]').text_content())
+        assert person['@type']=='Person' and person['worksFor']['name']=='Puente OS'
+        assert page.locator('.room canvas').is_visible() == js
+        if js:
+            page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
+            assert page.locator('canvas').evaluate('(c) => c.width === 960 && c.height === 640')
+            assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+        else:
+            assert 'Enable JavaScript' in page.locator('body').inner_text()
+        print(js,errors)
+        assert not errors
         if js:
             page.goto(base)
             page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
@@ -175,13 +174,13 @@ with sync_playwright() as pw:
             assert prompt.locator('[data-selected=true]').inner_text()=='No'
             prompt.locator('.action').tap()
             assert not prompt.count()
-            assert not page.evaluate("localStorage.getItem('casa.openWebLinks')")
+            assert not page.evaluate("localStorage.getItem('openWebLinks')")
             page.locator("#item-github").tap()
             prompt.get_by_role('button',name='No',exact=True).tap()
             page.locator("#item-github").tap()
             prompt.get_by_role('button',name='Yes',exact=True).tap()
             assert page.locator('.link-loading').count()==0
-            assert page.evaluate("localStorage.getItem('casa.openWebLinks')") == "yes"
+            assert page.evaluate("localStorage.getItem('openWebLinks')") == "yes"
             page.reload()
             page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
             assert page.locator('#item-github').is_hidden()
@@ -221,5 +220,5 @@ with sync_playwright() as pw:
             page.keyboard.press('Escape')
             page.locator('.action').tap()
             assert page.locator('.village, .exit-stairs, .link-loading').count()==0
-            print('Mobile Casa exit locked, no touch loading delay')
+            print('Mobile room exit locked, no touch loading delay')
     browser.close()

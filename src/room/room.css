@@ -25,7 +25,7 @@ small { color:#b7b9df; margin-top:.25em }
    user-select:none;
  }
  .controls button * { pointer-events:none }
- .pad { display:grid; grid-template:repeat(3,var(--pad-size)) / repeat(3,var(--pad-size)); background:url(/casa/art/pad.svg) center/contain no-repeat }
+ .pad { display:grid; grid-template:repeat(3,var(--pad-size)) / repeat(3,var(--pad-size)); background:url(/room/art/pad.svg) center/contain no-repeat }
  .controls button { display:grid; place-items:center; padding:0; background:none; border:0; box-shadow:none; -webkit-tap-highlight-color:transparent }
  .controls img { height:24px; image-rendering:pixelated }
  .pad button:first-child { grid-area:1/2 }
@@ -37,7 +37,7 @@ small { color:#b7b9df; margin-top:.25em }
  .pad button:active { background:#ffdf7340 }
  .controls button:active img { translate:0 3px; filter:brightness(.8) }
  .action { gap:5px; font-size:18px }
- .action span { display:grid; place-items:center; width:72px; height:72px; background:url(/casa/art/action.svg) center/contain no-repeat }
+ .action span { display:grid; place-items:center; width:72px; height:72px; background:url(/room/art/action.svg) center/contain no-repeat }
  .action:active span { transform:translateY(3px); filter:brightness(.85) }
 }
 
@@ -62,7 +62,7 @@ small { color:#b7b9df; margin-top:.25em }
 
 /* Use only the seven-pixel perimeter of the archived text sheet. */
 .speech, .answer, .action-key.keyboard, .curriculum {
-  border:2.9cqw solid transparent; border-image:url(/casa/art/dialogue.gif) 7 stretch;
+  border:2.9cqw solid transparent; border-image:url(/room/art/dialogue.gif) 7 stretch;
   background:#006080; background-clip:padding-box; image-rendering:pixelated;
 }
 .speech {
@@ -77,7 +77,7 @@ small { color:#b7b9df; margin-top:.25em }
   position:absolute; bottom:calc(100% + 2.9cqw); left:19%;
   width:16cqw; height:16cqw; padding:0; box-shadow:none;
   background:black; border:1.6cqw solid transparent;
-  border-image:url(/casa/art/portrait-frame.gif) 4 stretch;
+  border-image:url(/room/art/portrait-frame.gif) 4 stretch;
 }
 .speaker img { display:block; width:100%; height:100%; image-rendering:pixelated }
 .speech .advance {
@@ -192,7 +192,7 @@ small { color:#b7b9df; margin-top:.25em }
   font-size:.88em; line-height:1;
 }
 .action-key.touch {
-  padding:0 .56em; color:transparent; background:url(/casa/art/A.gif) center / contain no-repeat;
+  padding:0 .56em; color:transparent; background:url(/room/art/A.gif) center / contain no-repeat;
   font-size:0; image-rendering:pixelated;
 }
 @media (pointer:coarse), (max-width:760px) {
@@ -237,7 +237,7 @@ small { color:#b7b9df; margin-top:.25em }
   margin:auto; padding:.3em .6em; color:#fff;
   font:inherit; font-size:clamp(15px,2.45cqw,30px);
   background:#006080; background-clip:padding-box;
-  border:.48em solid transparent; border-image:url(/casa/art/dialogue.gif) 7 stretch;
+  border:.48em solid transparent; border-image:url(/room/art/dialogue.gif) 7 stretch;
   image-rendering:pixelated; text-shadow:2px 2px #06182e;
 }
 .link-loading::backdrop { background:#08041a40 }
@@ -253,7 +253,7 @@ small { color:#b7b9df; margin-top:.25em }
 .curriculum[open] { display:flex; flex-direction:column; gap:.65em }
 .curriculum::backdrop { background:#080518a6 }
 .curriculum header { display:flex; gap:.6em; align-items:center; padding-bottom:.5em; border-bottom:2px solid #3890a7 }
-.curriculum header img { width:2.8em; border:.28em solid transparent; border-image:url(/casa/art/portrait-frame.gif) 4 stretch }
+.curriculum header img { width:2.8em; border:.28em solid transparent; border-image:url(/room/art/portrait-frame.gif) 4 stretch }
 .curriculum h2 { margin:0; font:inherit; font-size:1.24em; color:#ffdf79 }
 .curriculum button { margin-left:auto; font-size:.85em; padding:.25em .45em }
 .curriculum .bio { overflow:auto; overscroll-behavior:contain; padding-right:.45em; scrollbar-color:#ffdf79 #00405c }

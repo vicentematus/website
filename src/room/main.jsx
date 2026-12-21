@@ -88,7 +88,7 @@ function scene(image,isaac,flame) {
   };
 }
 
-const linkPreference='casa.openWebLinks';
+const linkPreference='openWebLinks';
 let allowedInMemory=false;
 
 function webLinksAllowed(){
@@ -185,7 +185,7 @@ export default function Room(){
     function explore(id){
       keys.clear();
       if(id==='home') return changeScene(false);
-      if(id==='forest') return window.location.assign('/hero.html?from=casa');
+      if(id==='forest') return window.location.assign('/hero.html?from=home');
       if(id==='events') return setDialog(events);
       if(id==='career') return setDialog(career);
       if(id==='photos' || id==='music'){
@@ -269,9 +269,9 @@ export default function Room(){
       frame=requestAnimationFrame(tick);
     }
     let disposed=false;
-    image.src='/casa/interior.png';
-    isaac.src='/casa/art/isaac.png';
-    flame.src='/casa/art/flame.png';
+    image.src='/room/interior.png';
+    isaac.src='/room/art/isaac.png';
+    flame.src='/room/art/flame.png';
     Promise.all([image.decode(),isaac.decode(),flame.decode()]).then(()=>{
       if(disposed) return;
       draw=scene(image,isaac,flame);
@@ -297,7 +297,7 @@ export default function Room(){
   return <>
     <div className="scene" onClick={requestLink} onAuxClick={requestLink}>
     <div className="world">
-    <canvas ref={canvas} width="960" height="640" aria-label={(outside?"Village":"Casa de Vicente")+". Use arrow keys or WASD to move and Space to interact."}/>
+    <canvas ref={canvas} width="960" height="640" aria-label={(outside?"Village":"Room")+". Use arrow keys or WASD to move and Space to interact."}/>
     {outside ? <div inert={itemsLocked} className="village" aria-label="Village">
       {stops.map(([id,label,x,y])=>
         <button key={id} data-stop={id} aria-label={label} data-near={nearby===id}
@@ -321,14 +321,14 @@ export default function Room(){
         <a key={id} id={'item-'+id} href={href} target={id==='email'?undefined:'_blank'}
           rel="noopener noreferrer" aria-label={label} data-near={nearby===id}
           style={{left:x/960*100+'%',top:y/640*100+'%'}}>
-          <img src={'/casa/art/'+sprite} alt=""/>
+          <img src={'/room/art/'+sprite} alt=""/>
           <span>{active===id && <ActionKey/>}{label}</span>
         </a>)}
     </nav>
     </div>
     {!outside && !dialog && !pendingLink &&
       <div className="signature">
-        <img src="/casa/art/mars.gif" alt=""/>
+        <img src="/room/art/mars.gif" alt=""/>
         {start[0][1].text}
       </div>}
     {dialog===start ? <Curriculum close={()=>setDialog(null)}/> :

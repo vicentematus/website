@@ -1,10 +1,10 @@
 import Room from '../room/main';
 
 export default function Home() {
-  return <main className="game" id="casa" aria-label="Casa de Vicente">
+  return <main className="game">
     <noscript>
       <style>{'.room{display:none}'}</style>
-      Enable JavaScript to play Casa de Vicente.
+      Enable JavaScript to explore Vicente Matus’s website.
     </noscript>
     <div className="room"><Room/></div>
   </main>;

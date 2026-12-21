@@ -65,10 +65,10 @@
     document.documentElement.onpointerleave = () => stage.style.removeProperty('--shift');
   </script>
   <script>
-    if (new URLSearchParams(location.search).get("from") === "casa") {
+    if (new URLSearchParams(location.search).get("from") === "home") {
       const link = document.querySelector("footer a");
-      link.href = "/casa/?from=forest";
-      link.textContent = "Back to Casa";
+      link.href = "/?from=forest";
+      link.textContent = "Back home";
     }
   </script>
 </body>

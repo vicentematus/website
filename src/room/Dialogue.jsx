@@ -30,10 +30,10 @@ function Controls(){
   return <div className="instructions">
     Move with <span className="directions" role="img" aria-label="the arrow keys">
       {['arrow','arrow','arrow-left','arrow-right'].map((icon,i)=>
-        <img key={i} alt="" src={'/casa/art/'+icon+'.gif'}/>)}
+        <img key={i} alt="" src={'/room/art/'+icon+'.gif'}/>)}
     </span><span className="keyboard"> or <kbd>WASD</kbd></span>.<br/>
     <span className="keyboard">Press <kbd>Space</kbd></span>
-    <span className="touch">Tap <img alt="A" src="/casa/art/A.gif"/></span> to interact with items or dialogue.
+    <span className="touch">Tap <img alt="A" src="/room/art/A.gif"/></span> to interact with items or dialogue.
     <span className="keyboard"><br/>Press <kbd>Esc</kbd> to start the introduction.</span>
     <span className="touch"><br/>Tap here to continue.</span>
   </div>;
@@ -105,7 +105,7 @@ function Speech({parts,input,close,next,onGreeting,advanceRef}) {
   return <aside className="speech" aria-label="Vicente Matus">
     <button className="speaker" aria-label="Replay with sound" title="Replay with sound"
       onClick={()=>{input.current.unlock();setReplay(v=>v+1)}}>
-      <img alt="" src="/casa/art/speaker.gif"/>
+      <img alt="" src="/room/art/speaker.gif"/>
     </button>
     <div className="words">
       {parts.map((part,i)=>{
@@ -116,7 +116,7 @@ function Speech({parts,input,close,next,onGreeting,advanceRef}) {
         if(!part.href) return <React.Fragment key={i}>{content}</React.Fragment>;
         return <a key={i} href={part.href} target="_blank" rel="noopener noreferrer"
           style={{visibility:visible?'visible':'hidden'}} className={part.icon?'brand':undefined}>
-          {part.icon && <img src={'/casa/art/logos/'+part.icon} alt={part.iconOnly?part.text:''}/>}
+          {part.icon && <img src={'/room/art/logos/'+part.icon} alt={part.iconOnly?part.text:''}/>}
           {!part.iconOnly && content}
         </a>;
       })}

@@ -5,10 +5,10 @@ import '../room/room.css';
 
 const title = 'Vicente Matus · Founding Engineer at Puente OS';
 const description = 'I’m Vicente Matus, founding engineer at Puente OS. Explore my work at Skip and MACH and learn about Chile’s largest hackathon.';
-const images = [{url:'/casa/social.jpg',width:960,height:640,alt:'Casa de Vicente, a pixel art room'}];
+const images = [{url:'/room/social.jpg',width:960,height:640,alt:'Vicente Matus’s pixel art room'}];
 
 export const metadata = {
-  icons:{icon:'/casa/art/book.gif'},
+  icons:{icon:'/room/art/book.gif'},
   metadataBase:new URL(url), title, description,
   alternates:{canonical:url, types:{'text/markdown':'/llms.txt'}},
   openGraph:{type:'profile',url,title,description,images},
