@@ -13,7 +13,7 @@ const Design: React.FC = () => {
         {t("design.title")}
       </h1>
       <ul className="grid grid-cols-1 gap-y-10 gap-x-6 overflow-hidden sm:grid-cols-2 xl:gap-x-8">
-        {design.map((item, index) => (
+        {design.map((item, index) => item.images[0] && (
           <a
             href="https://dribbble.com/vicentematus"
             key={index}
@@ -21,7 +21,7 @@ const Design: React.FC = () => {
           >
             <div className="aspect-w-1 aspect-h-1 xl:aspect-w-7 xl:aspect-h-8 w-full  overflow-hidden rounded-lg">
               <Image
-                src={item?.images[0]}
+                src={item.images[0]}
                 alt={item.description}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}

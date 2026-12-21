@@ -1,0 +1,109 @@
+* { box-sizing: border-box }
+body {
+  --gold: #ffdd36;
+  --pink: #ff75b5;
+  margin: 0;
+  background: #181818;
+  color: #fff7dc;
+  font: clamp(23px, 2.4vw, 36px)/1.12 golden_sunregular, monospace;
+}
+img { display: block; image-rendering: pixelated }
+a { color: inherit; text-decoration: none }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 6px }
+header, nav, a, figcaption, .score, .tag, .hearts, .coins {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+header, footer { padding: clamp(18px, 2vw, 36px) 4%; font-size: .82em }
+header { justify-content: space-between }
+nav { gap: 3vw }
+nav img { width: 1.3em }
+.brand img { width: 2em }
+nav a:hover, .brand:hover { color: var(--gold) }
+h1 {
+  margin: 2vw 0 4vw;
+  text-align: center;
+  font: 400 5vw/1.25 amigaPro, monospace;
+  letter-spacing: -.055em;
+}
+h1 span { color: var(--gold) }
+.hello { font: 400 .86em golden_sunregular, monospace; letter-spacing: normal }
+.hello, footer { color: var(--pink) }
+figure { margin: 0; container-type: inline-size }
+figcaption {
+  position: relative;
+  height: min(9cqw, 76px);
+  padding: 0 3cqw;
+  font-size: min(3.7cqw, 32px);
+  background: #29272d;
+  border-bottom: 4px solid #0c0c0c;
+  justify-content: center;
+}
+.hearts { position: absolute; left: 3%; gap: .8cqw }
+.hearts i {
+  width: min(3.6cqw, 32px);
+  height: min(3cqw, 27px);
+  background: #ff5375;
+  clip-path: polygon(0 18%,18% 18%,18% 0,40% 0,40% 18%,60% 18%,60% 0,82% 0,82% 18%,100% 18%,100% 55%,85% 55%,85% 72%,68% 72%,68% 88%,56% 88%,56% 100%,44% 100%,44% 88%,32% 88%,32% 72%,15% 72%,15% 55%,0 55%);
+  animation: beat 2s steps(2) infinite;
+}
+.score { position: absolute; right: 12%; color: var(--gold); gap: .3em }
+.score img { width: min(2.8cqw, 26px) }
+button {
+  position: absolute;
+  right: 0;
+  width: 10%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { color: var(--gold) }
+button::before { content: ""; display: block; margin: auto; width: min(.85cqw, 8px); height: min(2.5cqw, 24px); border-inline: min(.75cqw, 7px) solid }
+.paused button::before { width: 0; height: 0; border: min(1.5cqw, 14px) solid transparent; border-left: min(2.4cqw, 22px) solid currentColor; transform: translateX(25%) }
+.stage { position: relative; overflow: hidden; aspect-ratio: 913/498 }
+.stage > * { position: absolute }
+.forest { width: 103%; height: 100%; left: -1.5%; transform: translateX(var(--shift, 0%)); transition: transform .35s ease-out }
+.player { left: 42.3%; width: 15%; bottom: 48% }
+.skeleton { width: 100%; transform-origin: bottom; animation: breathe 1.8s steps(3) infinite alternate }
+.tag {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #050505;
+  padding: 1cqw 1.6cqw;
+  font-size: 3cqw;
+}
+.tag img { width: 4cqw }
+.coins { left: 76.5%; bottom: 72%; gap: 2cqw }
+.coins img { width: 3cqw; animation: spin 1.6s steps(8) infinite, float .85s steps(4) infinite alternate }
+.coins img:nth-child(2), .hearts i:nth-child(2) { animation-delay: -.25s }
+.coins img:nth-child(3), .hearts i:nth-child(3) { animation-delay: -.5s }
+.sword { width: 8%; left: 8%; bottom: 33%; transform: rotate(90deg) }
+.skull { width: 5.2%; left: 80%; bottom: 16.5%; transform: rotate(15deg) }
+footer a { width: fit-content; font-size: .9em }
+footer a::before { content: ""; width: .45em; height: .45em; border: solid; border-width: 0 4px 4px 0; transform: translateY(-20%) rotate(45deg) }
+footer a:hover { color: white }
+@keyframes beat { 10%, 30% { transform: scale(1.15) } 20%, 40% { transform: scale(1) } }
+@keyframes breathe { to { transform: scaleY(.965) } }
+@keyframes spin { 25%, 75% { transform: scaleX(.16) } 50% { transform: scaleX(1) } }
+@keyframes float { to { translate: 0 -24% } }
+.paused .stage *, .paused .hearts i { animation: none; transition: none }
+@media (max-width: 830px) {
+  body { font-size: 26px }
+  header { flex-wrap: wrap; gap: 22px; padding-inline: 5% }
+  h1 { font-size: 6.8vw; margin: 6vw 0 8vw }
+  .hello { display: block; margin-bottom: .5em }
+  nav { width: 100%; justify-content: space-between; font-size: min(3.65vw, 21px) }
+  nav a { white-space: nowrap }
+  footer { padding: 32px 5% }
+}
+@media (max-width: 560px) {
+  nav a { gap: .28em }
+  nav img { width: 1em }
+  figcaption { height: 12cqw; font-size: 4.8cqw }
+  button { width: 12% }
+}

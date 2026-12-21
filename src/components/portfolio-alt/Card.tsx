@@ -6,7 +6,7 @@ import {
   MagnifyingGlassIcon,
   ArrowTopRightOnSquareIcon,
 } from "@heroicons/react/24/solid";
-import { Github } from "@icons-pack/react-simple-icons";
+import { SiGithub as Github } from "react-icons/si";
 import { useTranslation } from "next-i18next";
 const CardAlt = ({ project }: { project: Project }) => {
   const { id, published, title, description, images, links } = project;

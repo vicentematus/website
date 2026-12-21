@@ -1,4 +1,4 @@
-import { Dribbble, Notepadplusplus } from "@icons-pack/react-simple-icons";
+import { SiDribbble as Dribbble, SiNotepadplusplus as Notepadplusplus } from "react-icons/si";
 import { useTranslation } from "next-i18next";
 import Image from "next/image";
 import { GreenEscapeCard } from "./GreenEscapeCard";

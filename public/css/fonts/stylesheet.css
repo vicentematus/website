@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "amigaPro";
+  src: url("./amiga4ever_pro2-webfont.woff2") format("woff2"),
+    url("./amiga4ever_pro2-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}

@@ -29,5 +29,11 @@
       "source": "/2026-fireside",
       "destination": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7416902475401641984/"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/a-philosophy-of-software-design",
+      "destination": "https://philosophy-of-software-design-essay.vercel.app/"
+    }
   ]
 }

@@ -1,11 +1,6 @@
 import Image from "next/image";
 import { portfolio } from "src/utils/portfolio";
-import {
-  Github,
-  Gmail,
-  Linkedin,
-  ReactJs,
-} from "@icons-pack/react-simple-icons";
+import { SiGithub as Github, SiGmail as Gmail, SiLinkedin as Linkedin } from "react-icons/si";
 import { useTranslation } from "next-i18next";
 
 const CTASection = () => {

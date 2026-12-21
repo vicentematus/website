@@ -13,8 +13,10 @@ function defineNextConfig(config) {
 
 export default defineNextConfig({
   reactStrictMode: true,
-  swcMinify: true,
+  output: "export",
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -29,27 +31,5 @@ export default defineNextConfig({
         pathname: "/**",
       },
     ],
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/a-philosophy-of-software-design",
-        destination: "https://philosophy-of-software-design-essay.vercel.app/",
-      },
-      {
-        source: "/35mm",
-        destination: "https://www.flickr.com/photos/vicentematus/",
-      },
-      {
-        source: "/git",
-        destination: "https://github.com/vicentematus",
-      },
-    ];
   },
 });
