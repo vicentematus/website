@@ -49,13 +49,25 @@ with sync_playwright() as pw:
     desktop.keyboard.press('Space')
     desktop.locator('.speech .words').filter(has_text='founding engineer').wait_for(timeout=2500)
     desktop.keyboard.press('Escape')
-    for name in ['Flickr','Spotify']:
-        item=desktop.locator('#item-'+name.lower())
-        assert item.locator('img').evaluate('img=>img.naturalWidth===32')
-        item.click()
-        desktop.locator('.link-prompt[open]').filter(has_text=name).wait_for(timeout=2000)
-        desktop.keyboard.press('Escape')
-        desktop.wait_for_selector('.link-prompt',state='detached')
+    desktop.locator('#item-flickr').click()
+    desktop.locator('.link-prompt[open]').filter(has_text='Flickr').wait_for(timeout=2000)
+    desktop.keyboard.press('Escape')
+    desktop.wait_for_selector('.link-prompt',state='detached')
+    desktop.locator('#item-spotify').click()
+    music=desktop.locator('.music[open]')
+    music.wait_for(timeout=2000)
+    desktop.wait_for_function('''() => {
+        const covers = document.querySelectorAll('.records img');
+        return covers.length === 48 && [...covers].every(img => img.naturalWidth > 0);
+    }''')
+    desktop.keyboard.press('ArrowRight')
+    assert 'The Low End Theory' in music.locator('footer').inner_text()
+    assert music.locator('footer a').get_attribute('href').endswith('/1p12OAWwudgMqfMzjMvl2a')
+    desktop.keyboard.press('End')
+    assert music.locator('.records').evaluate('grid => grid.scrollTop > 0 && grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 1')
+    assert '3rd Eye Vision' in music.locator('footer').inner_text()
+    desktop.keyboard.press('Escape')
+    desktop.wait_for_selector('.music',state='detached')
     desktop.locator('#item-github').click()
     def check_choice(label):
         desktop.wait_for_function('''label => {
@@ -151,13 +163,21 @@ with sync_playwright() as pw:
             assert signature.inner_text()=='Vicente Matus'
             assert signature.locator('img').get_attribute('src')=='/room/art/mars.gif'
             box=signature.bounding_box()
-            assert 0 <= box['y'] and box['y']+box['height'] <= page.locator('.scene').bounding_box()['y']
+            controls=page.locator('.room > .controls').bounding_box()
+            assert controls['y']+controls['height'] <= box['y']+1
+            assert box['y']+box['height'] <= page.viewport_size['height']+1
             assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
         else:
             assert 'Enable JavaScript' in page.locator('body').inner_text()
         print(js,errors)
         assert not errors
         if js:
+            page.goto(base+'#music')
+            music=page.locator('.music[open]')
+            music.get_by_role('button',name='Modal Soul by Nujabes').tap(timeout=3000)
+            assert 'Nujabes' in music.locator('footer').inner_text()
+            music.get_by_role('button',name='Close').tap()
+            assert not music.count()
             page.goto(base)
             page.wait_for_selector('.open-shelf[data-near=true]', state='attached')
             assert page.locator('.instructions .touch img').is_visible()

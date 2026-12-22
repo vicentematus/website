@@ -4,7 +4,7 @@ export const spotify='https://open.spotify.com/user/matusvicente';
 
 export const objects = [
   {id:'flickr', sprite:'logos/flickr.png', label:'Flickr', x:204, y:126, href:flickr},
-  {id:'spotify', sprite:'logos/spotify.png', label:'Spotify', x:256, y:228, href:spotify},
+  {id:'spotify', sprite:'logos/spotify.png', label:'Music', x:256, y:228, href:'#music'},
   {id:'x', sprite:'x.png', label:'X', x:696, y:184, href:'https://x.com/vicentematuss'},
   {id:'linkedin', sprite:'linkedin.png', label:'LinkedIn', x:580, y:292, href:'https://linkedin.com/in/vicentematus?ref=vicentematus.cl'},
   {id:'github', sprite:'github.png', label:'GitHub', x:322, y:408, href:'https://github.com/vicentematus?ref=vicentematus.cl'},

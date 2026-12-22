@@ -9,6 +9,7 @@ import LinkLoading from './LinkLoading';
 import Gamepad from './Gamepad';
 import LinkPrompt from './LinkPrompt';
 import Curriculum from './Curriculum';
+import Music from './Music';
 import Dialogue from './Dialogue';
 import {objects,nearbyObject} from './objects';
 import {intro as start, career, events, interests} from './intro';
@@ -107,6 +108,7 @@ function ActionKey(){
 
 export default function Room(){
   const [outside,setOutside]=useState(false);
+  const [music,setMusic]=useState(false);
   const advance=useRef(null);
   const [nearby,setNearby]=useState(null);
   const canvas=useRef(null), input=useRef(null);
@@ -126,6 +128,10 @@ export default function Room(){
   function beginLink(link,viaSpace){
     input.current.reset();
     input.current.unlock();
+    if(link.getAttribute('href')==='#music'){
+      window.location.hash='music';
+      return true;
+    }
     if(link.protocol!=='mailto:' && webLinksAllowed()){
       if(viaSpace) setLoadingLink(link);
       return viaSpace;
@@ -140,6 +146,10 @@ export default function Room(){
     if(beginLink(link,false)) event.preventDefault();
   }
   useEffect(()=>{
+    function syncMusic(){
+      keys.clear();
+      setMusic(window.location.hash==='#music');
+    }
     if(new URLSearchParams(window.location.search).get('from')==='forest') setDialog(null);
     const c=canvas.current.getContext('2d');
     const camera=followCamera(canvas.current.parentElement);
@@ -148,6 +158,8 @@ export default function Room(){
     let draw, frame, audio, x=504, y=192, row=2, mirror=1, last=0, distance=0, steps=0;
     let outdoors=false, landscape, loading=false, hasMoved=false;
     const keys=new Set();
+    syncMusic();
+    window.addEventListener('hashchange',syncMusic);
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     function target(){
       if(outdoors) return closestStop(x/2,y/2);
@@ -188,10 +200,11 @@ export default function Room(){
       if(id==='forest') return window.location.assign('/hero.html?from=home');
       if(id==='events') return setDialog(events);
       if(id==='career') return setDialog(career);
-      if(id==='photos' || id==='music'){
-        const link=interests[id==='photos'?1:3];
-        return setDialog([[id==='photos'?'I like to ':'I love ',link]]);
+      if(id==='music'){
+        window.location.hash='music';
+        return;
       }
+      if(id==='photos') return setDialog([['I like to ',interests[1]]]);
       if(id) return document.getElementById('item-'+id).click();
     }
     function press(key,object,viaSpace=false){
@@ -285,6 +298,7 @@ export default function Room(){
     return ()=>{
       disposed=true;
       camera.disconnect();
+      window.removeEventListener('hashchange',syncMusic);
       cancelAnimationFrame(frame);
       audio?.close();
       window.removeEventListener('keydown',down);
@@ -292,7 +306,7 @@ export default function Room(){
       window.removeEventListener('blur',reset);
     };
   },[]);
-  const itemsLocked=Boolean(dialog || pendingLink || loadingLink);
+  const itemsLocked=Boolean(dialog || pendingLink || loadingLink || music);
   const active=itemsLocked ? null : nearby;
   return <>
     <div className="signature" hidden={Boolean(outside || dialog || pendingLink)}>
@@ -322,7 +336,7 @@ export default function Room(){
     </div>}
     <nav inert={itemsLocked} hidden={outside || hideItems} className="room-items" aria-label="Contact and social links">
       {objects.map(({id,sprite,label,x,y,href})=>
-        <a key={id} id={'item-'+id} href={href} target={id==='email'?undefined:'_blank'}
+        <a key={id} id={'item-'+id} href={href} target={href.startsWith('https:')?'_blank':undefined}
           rel="noopener noreferrer" aria-label={label} data-near={nearby===id}
           style={{left:x/960*100+'%',top:y/640*100+'%'}}>
           <img src={'/room/art/'+sprite} alt=""/>
@@ -334,6 +348,10 @@ export default function Room(){
       dialog && <Dialogue advanceRef={advance} key={dialog===opening?"opening":JSON.stringify(dialog)} line={dialog} input={input}
       onGreeting={dialog===opening ? setGreeted : undefined} close={()=>setDialog(null)}/>}
     </div>
+    {music && <Music audio={input.current.audio()} close={()=>{
+      window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+      setMusic(false);
+    }}/>}
     {pendingLink && <LinkPrompt link={pendingLink.link} audio={input.current.audio()}
       close={()=>setPendingLink(null)} confirm={()=>{
         const {link,viaSpace}=pendingLink;
