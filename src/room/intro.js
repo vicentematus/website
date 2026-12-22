@@ -6,7 +6,7 @@ const platanus = company('Platanus', 'platan.us', 'platanus.png');
 
 export const employer = company('Puente OS', 'www.getpuente.com', 'puente.svg');
 export const career = [
-  ['I’m a founding engineer at ', employer, ' (backed by ', platanus, ').'],
+  ['Currently, I’m a founding engineer at ', employer, ' (backed by ', platanus, ').'],
   ['Previously, I built ', company('Skip', 'getskip.ai', 'skip.png'), ' from zero to one, worked at ',
     company('MACH', 'www.machbank.cl', 'mach.png'), ', Chile’s first neobank,'],
   ['and started my career as a trainee at ', platanus, '.'],
@@ -27,4 +27,5 @@ export const intro = [
   ...career,
   events[1],
   interests,
+  ['Thanks for reading!\nYou can explore around here.'],
 ];
