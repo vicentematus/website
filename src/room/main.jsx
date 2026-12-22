@@ -270,7 +270,7 @@ export default function Room(){
     }
     let disposed=false;
     image.src='/room/interior.png';
-    isaac.src='/room/art/isaac.png';
+    isaac.src='/room/art/isaac-black-hair.png';
     flame.src='/room/art/flame.png';
     Promise.all([image.decode(),isaac.decode(),flame.decode()]).then(()=>{
       if(disposed) return;

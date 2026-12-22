@@ -12,7 +12,8 @@ export function followCamera(world) {
     visibleHeight = bounds.height * units;
     height = panel ? panel.offsetTop * units : visibleHeight;
     // Reveal more of the map vertically before zooming to fill tall screens.
-    zoom = Math.max(1.25, visibleHeight / 640);
+    const baseZoom = Number(getComputedStyle(viewport).getPropertyValue('--camera-zoom'));
+    zoom = Math.max(baseZoom, visibleHeight / 640);
   }
   const observer = new ResizeObserver(measure);
   observer.observe(viewport);
@@ -25,16 +26,16 @@ export function followCamera(world) {
       if (panel) observer.observe(panel);
       measure();
     }
-    // Keep the original gentle pan, tracking the torso as the sides crop.
-    const maxX = 960 * (zoom-1);
-    const pan = clamp((x-180)/640, 1) * 240;
-    const targetX = clamp(pan + (zoom-1.25)*x, maxX);
-    const targetY = clamp((y-48)*zoom - height/2, 640*zoom-height);
+    // Keep following at the edges, leaving some space ahead of the player.
+    const targetX = (x-480)*(zoom-0.72) + 480*(zoom-1);
+    const torso = clamp((y-48)*zoom - height/2, 640*zoom-height);
+    // Anchor the opening shot at the spawn point, even on tall screens.
+    const targetY = torso*0.8 + (y-192)*0.2*zoom;
     const blend = !initialized || reduced ? 1 : 1-Math.exp(-12*dt);
-    left = clamp(left + (targetX-left)*blend, maxX);
+    left += (targetX-left)*blend;
     top += (targetY-top)*blend;
-    // Keep feet above dialogue and prevent gaps after rotation.
-    top = Math.max(clamp(top, 640*zoom-visibleHeight), y*zoom-height+12);
+    // Keep feet above dialogue.
+    top = Math.max(top, y*zoom-height+12);
     initialized = true;
     world.style.transform = `translate(${-left/9.6}%,${-top/6.4}%) scale(${zoom})`;
   }

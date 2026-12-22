@@ -1,6 +1,6 @@
 * { box-sizing:border-box }
 .game { margin:0; background:#060508; color:#fff5d8; display:grid; place-items:center; min-height:100dvh; font:20px golden_sunregular, monospace }
-.room { --scene-height:100dvh; width:min(100%, 150dvh); position:relative; container-type:inline-size }
+.room { --scene-height:100dvh; --camera-zoom:1.125; width:min(100%, 150dvh); position:relative; container-type:inline-size }
 .scene, .prompt-scene { height:var(--scene-height) }
 .scene { position:relative; overflow:clip }
 .world { position:relative; transform-origin:top left; will-change:transform }
@@ -13,6 +13,7 @@ small { color:#b7b9df; margin-top:.25em }
 .controls { display:none }
 @media (pointer:coarse), (max-width:760px) {
  .room {
+   --camera-zoom:1.25;
    display:flex; flex-direction:column;
    --pad-size:clamp(40px, 10svh, 48px);
    --pad-gap:clamp(6px, 2svh, 16px);
