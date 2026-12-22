@@ -8,7 +8,7 @@ export default function Photos({audio, close}){
   const [index,setIndex]=useState(0);
   const [info,setInfo]=useState(()=>window.matchMedia('(orientation: portrait), (max-height: 600px)').matches);
   const photo=photos[index];
-  const src='/room/photos/'+photo.id+'.webp';
+  const nearby=[0,1,-1,2,-2].map(offset=>photos[(index+offset+photos.length)%photos.length]);
 
   useEffect(()=>{
     const dialog=panel.current;
@@ -40,7 +40,10 @@ export default function Photos({audio, close}){
   return <dialog className="photos" ref={panel} aria-label="Photos" onKeyDown={navigate} onCancel={close}>
     <div className="photo-view">
       <div className="photo-frame">
-        <Image src={src} width={photo.width} height={photo.height} alt={photo.title} lang="es"/>
+        {nearby.map(item=>
+          <Image key={item.id} src={'/room/photos/'+item.id+'.webp'} width={item.width} height={item.height}
+            alt={item.title} lang="es" hidden={item!==photo} loading="eager" fetchPriority={item===photo?'high':'low'}/>
+        )}
         <button className="photo-close" aria-label="Close photos" onClick={close}>
           <img alt="" src="/room/art/close.gif"/>
         </button>

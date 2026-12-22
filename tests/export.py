@@ -56,10 +56,11 @@ with sync_playwright() as pw:
     photos.wait_for(timeout=2000)
     photos.get_by_role('button',name='Photo information').click()
     gallery=json.loads(open('src/room/photos.json').read())
+    expected_requests=set()
     for index,photo in enumerate(gallery):
         assert photos.locator('h2').text_content() == photo['title']
         assert photos.locator('p').text_content() == photo['description']
-        image=photos.locator('.photo-frame > img')
+        image=photos.locator('.photo-frame > img:not([hidden])')
         assert image.get_attribute('src') == '/room/photos/'+photo['id']+'.webp'
         image.evaluate('img => img.decode()')
         assert image.evaluate('''img => {
@@ -67,7 +68,15 @@ with sync_playwright() as pw:
             return Math.abs(width - height * img.naturalWidth / img.naturalHeight) < 1
                 && getComputedStyle(img).objectFit === 'contain'
         }''')
-        assert len(photo_requests) == index+1
+        nearby={base+'room/photos/'+gallery[i%len(gallery)]['id']+'.webp' for i in range(index-2,index+3)}
+        loaded=photos.locator('.photo-frame > img').evaluate_all('''async images=>{
+            await Promise.all(images.map(img=>img.decode()))
+            return images.map(img=>img.src)
+        }''')
+        assert set(loaded)==nearby
+        expected_requests.update(nearby)
+        assert set(photo_requests)==expected_requests
+        assert image.bounding_box()['y']+image.bounding_box()['height'] < photos.locator('nav').bounding_box()['y']
         desktop.keyboard.press('ArrowRight')
     assert photos.locator('h2').text_content() == gallery[0]['title']
     photos.get_by_role('button',name='Previous photo').click()
@@ -193,6 +202,15 @@ with sync_playwright() as pw:
         print(js,errors)
         assert not errors
         if js:
+            mobile_gallery=browser.new_page(viewport=page.viewport_size,has_touch=True)
+            mobile_gallery.goto(base+'#photos')
+            next_photo=mobile_gallery.get_by_label('Next photo')
+            next_photo.wait_for()
+            target=next_photo.bounding_box()
+            for photo in gallery[1:10]:
+                mobile_gallery.touchscreen.tap(target['x']+target['width']/2,target['y']+target['height']/2)
+                assert mobile_gallery.locator('.photo-frame > img:visible').get_attribute('alt')==photo['title']
+            mobile_gallery.close()
             page.goto(base+'#music')
             music=page.locator('.music[open]')
             music.get_by_role('button',name='Modal Soul by Nujabes').tap(timeout=3000)

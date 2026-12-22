@@ -349,12 +349,12 @@ small { color:#b7b9df; margin-top:.25em }
   display:flex; flex-direction:column; align-items:center; gap:12px; justify-content:center;
 }
 .photos::backdrop { background:#000 }
-.photo-view { display:flex; justify-content:center; width:100%; min-height:0 }
+.photo-view { container-type:size; flex:1; display:flex; align-items:center; justify-content:center; width:100%; min-height:0 }
 .photo-frame {
-  position:relative; min-width:0;
-  border:clamp(4px,.75vmin,8px) solid transparent; border-image:url(/room/art/dialogue.gif) 4 stretch;
+  --frame-border:clamp(4px,.75vmin,8px); position:relative; min-width:0;
+  border:var(--frame-border) solid transparent; border-image:url(/room/art/dialogue.gif) 4 stretch;
 }
-.photo-frame > img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain }
+.photo-frame > img:not([hidden]) { display:block; width:auto; height:auto; max-width:100%; max-height:calc(100cqh - 2 * var(--frame-border)); object-fit:contain }
 .photos .photo-close {
   position:absolute; top:0; right:0;
   display:grid; place-items:center; width:44px; height:44px; padding:0;
@@ -368,9 +368,9 @@ small { color:#b7b9df; margin-top:.25em }
   background:#100c1e; box-shadow:0 0 0 2px #201127,inset 2px 2px #925120,0 4px #452613;
 }
 .photo-menu button:is(:hover,:focus-visible,[aria-expanded=true]) {
-  background:#006080; border-color:#fff5bd; transform:translateY(-3px);
+  background:#006080; border-color:#fff5bd;
 }
-.photo-menu img { height:clamp(24px,4vmin,32px); image-rendering:pixelated }
+.photo-menu img { pointer-events:none; height:clamp(24px,4vmin,32px); image-rendering:pixelated }
 .photo-info {
   flex:none; width:min(90vw,740px); max-height:min(18dvh,150px); overflow:auto;
   border-width:clamp(9px,1.4vmin,14px); text-shadow:2px 2px #06182e;
