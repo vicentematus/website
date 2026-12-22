@@ -10,9 +10,10 @@ import Gamepad from './Gamepad';
 import LinkPrompt from './LinkPrompt';
 import Curriculum from './Curriculum';
 import Music from './Music';
+import Photos from './Photos';
 import Dialogue from './Dialogue';
 import {objects,nearbyObject} from './objects';
-import {intro as start, career, events, interests} from './intro';
+import {intro as start, career, events} from './intro';
 
 // Keep the controls page separate from the biography and village dialogue.
 const exitLocked=true;
@@ -108,7 +109,11 @@ function ActionKey(){
 
 export default function Room(){
   const [outside,setOutside]=useState(false);
-  const [music,setMusic]=useState(false);
+  const [collection,setCollection]=useState('');
+  function closeCollection(){
+    window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+    setCollection('');
+  }
   const advance=useRef(null);
   const [nearby,setNearby]=useState(null);
   const canvas=useRef(null), input=useRef(null);
@@ -128,8 +133,8 @@ export default function Room(){
   function beginLink(link,viaSpace){
     input.current.reset();
     input.current.unlock();
-    if(link.getAttribute('href')==='#music'){
-      window.location.hash='music';
+    if(link.hash==='#music' || link.hash==='#photos'){
+      window.location.hash=link.hash;
       return true;
     }
     if(link.protocol!=='mailto:' && webLinksAllowed()){
@@ -146,9 +151,9 @@ export default function Room(){
     if(beginLink(link,false)) event.preventDefault();
   }
   useEffect(()=>{
-    function syncMusic(){
+    function syncCollection(){
       keys.clear();
-      setMusic(window.location.hash==='#music');
+      setCollection(window.location.hash);
     }
     if(new URLSearchParams(window.location.search).get('from')==='forest') setDialog(null);
     const c=canvas.current.getContext('2d');
@@ -158,8 +163,8 @@ export default function Room(){
     let draw, frame, audio, x=504, y=192, row=2, mirror=1, last=0, distance=0, steps=0;
     let outdoors=false, landscape, loading=false, hasMoved=false;
     const keys=new Set();
-    syncMusic();
-    window.addEventListener('hashchange',syncMusic);
+    syncCollection();
+    window.addEventListener('hashchange',syncCollection);
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     function target(){
       if(outdoors) return closestStop(x/2,y/2);
@@ -200,11 +205,10 @@ export default function Room(){
       if(id==='forest') return window.location.assign('/hero.html?from=home');
       if(id==='events') return setDialog(events);
       if(id==='career') return setDialog(career);
-      if(id==='music'){
-        window.location.hash='music';
+      if(id==='music' || id==='photos'){
+        window.location.hash=id;
         return;
       }
-      if(id==='photos') return setDialog([['I like to ',interests[1]]]);
       if(id) return document.getElementById('item-'+id).click();
     }
     function press(key,object,viaSpace=false){
@@ -298,7 +302,7 @@ export default function Room(){
     return ()=>{
       disposed=true;
       camera.disconnect();
-      window.removeEventListener('hashchange',syncMusic);
+      window.removeEventListener('hashchange',syncCollection);
       cancelAnimationFrame(frame);
       audio?.close();
       window.removeEventListener('keydown',down);
@@ -306,7 +310,7 @@ export default function Room(){
       window.removeEventListener('blur',reset);
     };
   },[]);
-  const itemsLocked=Boolean(dialog || pendingLink || loadingLink || music);
+  const itemsLocked=Boolean(dialog || pendingLink || loadingLink || collection==='#music' || collection==='#photos');
   const active=itemsLocked ? null : nearby;
   return <>
     <div className="signature" hidden={Boolean(outside || dialog || pendingLink)}>
@@ -348,10 +352,8 @@ export default function Room(){
       dialog && <Dialogue advanceRef={advance} key={dialog===opening?"opening":JSON.stringify(dialog)} line={dialog} input={input}
       onGreeting={dialog===opening ? setGreeted : undefined} close={()=>setDialog(null)}/>}
     </div>
-    {music && <Music audio={input.current.audio()} close={()=>{
-      window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
-      setMusic(false);
-    }}/>}
+    {collection==='#music' && <Music audio={input.current.audio()} close={closeCollection}/>}
+    {collection==='#photos' && <Photos audio={input.current.audio()} close={closeCollection}/>}
     {pendingLink && <LinkPrompt link={pendingLink.link} audio={input.current.audio()}
       close={()=>setPendingLink(null)} confirm={()=>{
         const {link,viaSpace}=pendingLink;

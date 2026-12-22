@@ -7,7 +7,6 @@ const destinations = {
   'item-linkedin':'Vicente’s LinkedIn profile',
   'item-github':'Vicente’s GitHub profile',
   'item-x':'Vicente’s X profile',
-  'item-flickr':'Vicente’s Flickr photos',
   'item-spotify':'Vicente’s Spotify profile',
   'item-blog':'Vicente’s blog',
 };

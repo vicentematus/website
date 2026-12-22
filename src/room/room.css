@@ -65,7 +65,7 @@ small { color:#b7b9df; margin-top:.25em }
 .markers .open-shelf { left:47% }
 
 /* Use only the seven-pixel perimeter of the archived text sheet. */
-.speech, .answer, .action-key.keyboard, .curriculum, .music {
+.speech, .answer, .action-key.keyboard, .curriculum, .music, .photo-info {
   border:2.9cqw solid transparent; border-image:url(/room/art/dialogue.gif) 7 stretch;
   background:#006080; background-clip:padding-box; image-rendering:pixelated;
 }
@@ -109,7 +109,7 @@ small { color:#b7b9df; margin-top:.25em }
   flex:none; height:6.67cqw; width:6.67cqw; object-fit:contain; image-rendering:pixelated;
   filter:drop-shadow(0 .38cqw #2a150dbd) drop-shadow(0 0 .6cqw #ffe763);
 }
-.room-items[inert] img { filter:drop-shadow(0 .38cqw #2a150dbd) }
+.room-items[inert] img, #item-spotify img { filter:drop-shadow(0 .38cqw #2a150dbd) }
 .room-items span {
   white-space:nowrap; padding:.1em .35em; background:#1c1423da;
   box-shadow:0 .2cqw #442813; margin-top:.2em;
@@ -121,7 +121,6 @@ small { color:#b7b9df; margin-top:.25em }
   outline:.2cqw solid #ffdf7d; background:#202958; color:#ffdf7d;
 }
 
-#item-spotify[data-near=true] span,
 .scene:has(> .speech) .room-items :is(#item-blog,#item-email) span {
   position:absolute; bottom:105%;
 }
@@ -339,4 +338,49 @@ small { color:#b7b9df; margin-top:.25em }
   .music { width:min(96vw, 150dvh); padding:.4em .65em }
   .records { --columns:8; margin:.55em 0; padding:.55em }
   .music footer { min-height:2.4em }
+}
+
+.photos {
+  position:fixed; inset:0; margin:auto; padding:0; border:0; outline:none; box-shadow:none; overflow:visible;
+  width:min(90vw, 1024px); height:94dvh; max-width:none; max-height:none;
+  background:transparent; color:white; font:inherit; font-size:clamp(17px,2.6vmin,24px);
+}
+.photos[open] {
+  display:flex; flex-direction:column; align-items:center; gap:12px; justify-content:center;
+}
+.photos::backdrop { background:#000 }
+.photo-view { display:flex; justify-content:center; width:100%; min-height:0 }
+.photo-frame {
+  position:relative; min-width:0;
+  border:clamp(4px,.75vmin,8px) solid transparent; border-image:url(/room/art/dialogue.gif) 4 stretch;
+}
+.photo-frame > img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain }
+.photos .photo-close {
+  position:absolute; top:0; right:0;
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:0; box-shadow:none; background:transparent;
+}
+.photo-close img { height:24px; image-rendering:pixelated; filter:drop-shadow(0 0 2px #000) }
+.photo-menu { display:flex; flex:none; justify-content:center; gap:10px }
+.photo-menu button {
+  display:grid; place-items:center; width:clamp(48px,8vmin,68px); aspect-ratio:1;
+  pointer-events:auto; padding:0; border:3px solid #ffd93c; border-radius:7px;
+  background:#100c1e; box-shadow:0 0 0 2px #201127,inset 2px 2px #925120,0 4px #452613;
+}
+.photo-menu button:is(:hover,:focus-visible,[aria-expanded=true]) {
+  background:#006080; border-color:#fff5bd; transform:translateY(-3px);
+}
+.photo-menu img { height:clamp(24px,4vmin,32px); image-rendering:pixelated }
+.photo-info {
+  flex:none; width:min(90vw,740px); max-height:min(18dvh,150px); overflow:auto;
+  border-width:clamp(9px,1.4vmin,14px); text-shadow:2px 2px #06182e;
+  font-size:clamp(14px,2.4vmin,20px); line-height:1.25; padding:.3em .6em;
+}
+.photo-info h2 { font:inherit; font-size:1.1em; color:#ffdf79; margin:0 0 .2em }
+.photo-info p { margin:0; white-space:pre-line }
+@media (orientation:portrait) {
+  .photo-info { width:100%; font-size:clamp(14px,3.9vw,17px) }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  .photo-info { max-height:22dvh }
 }

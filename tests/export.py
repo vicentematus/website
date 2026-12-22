@@ -49,10 +49,31 @@ with sync_playwright() as pw:
     desktop.keyboard.press('Space')
     desktop.locator('.speech .words').filter(has_text='founding engineer').wait_for(timeout=2500)
     desktop.keyboard.press('Escape')
+    photo_requests=[]
+    desktop.on('request', lambda req: photo_requests.append(req.url) if '/room/photos/' in req.url else None)
     desktop.locator('#item-flickr').click()
-    desktop.locator('.link-prompt[open]').filter(has_text='Flickr').wait_for(timeout=2000)
+    photos=desktop.locator('.photos[open]')
+    photos.wait_for(timeout=2000)
+    photos.get_by_role('button',name='Photo information').click()
+    gallery=json.loads(open('src/room/photos.json').read())
+    for index,photo in enumerate(gallery):
+        assert photos.locator('h2').text_content() == photo['title']
+        assert photos.locator('p').text_content() == photo['description']
+        image=photos.locator('.photo-frame > img')
+        assert image.get_attribute('src') == '/room/photos/'+photo['id']+'.webp'
+        image.evaluate('img => img.decode()')
+        assert image.evaluate('''img => {
+            const {width,height}=img.getBoundingClientRect()
+            return Math.abs(width - height * img.naturalWidth / img.naturalHeight) < 1
+                && getComputedStyle(img).objectFit === 'contain'
+        }''')
+        assert len(photo_requests) == index+1
+        desktop.keyboard.press('ArrowRight')
+    assert photos.locator('h2').text_content() == gallery[0]['title']
+    photos.get_by_role('button',name='Previous photo').click()
+    assert photos.locator('h2').text_content() == gallery[-1]['title']
     desktop.keyboard.press('Escape')
-    desktop.wait_for_selector('.link-prompt',state='detached')
+    desktop.wait_for_selector('.photos',state='detached')
     desktop.locator('#item-spotify').click()
     music=desktop.locator('.music[open]')
     music.wait_for(timeout=2000)

@@ -1,4 +1,4 @@
-import {flickr,spotify} from './objects';
+import {spotify} from './objects';
 
 const link = (text, href, icon) => ({text, href, icon});
 const company = (name, domain, icon) => link(name, `https://${domain}/?ref=vicentematus.cl`, icon);
@@ -19,7 +19,7 @@ export const events = [
   ['I’ve also hosted a few other events, like ', link('this one', 'https://2026.hack.indies.la/?ref=vicentematus.cl'),
     ' and ', link('this', 'https://www.linkedin.com/feed/update/urn:li:activity:7416902475401641984/?ref=vicentematus.cl'), '.'],
 ];
-export const interests = ['I also like to ', link('take photos', flickr, 'flickr.png'),
+export const interests = ['I also like to ', link('take photos', '#photos'),
     ' and love ', link('hip hop culture', spotify, 'spotify.png'), '.'];
 
 export const intro = [
